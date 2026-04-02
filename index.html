@@ -10,494 +10,341 @@
   <title>My Home</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <style>
-    :root{
-      --bg:#eef0f5;--bg2:#e4e8f0;--bg3:#dde2ec;
-      --shadow-dark:#d1d4dc;--shadow-light:#ffffff;
-      --text-main:#2d3436;--text-sub:#636e72;--text-muted:#b2bec3;
-      --c-purple:#a29bfe;--c-blue:#74b9ff;--c-green:#55efc4;
-      --c-orange:#fd9644;--c-yellow:#fdcb6e;--c-pink:#fd79a8;--c-red:#e17055;
-      --accent-1:#a29bfe;--accent-2:#74b9ff;
-      --nm-out:8px 8px 18px var(--shadow-dark),-8px -8px 18px var(--shadow-light);
-      --nm-in:inset 4px 4px 10px var(--shadow-dark),inset -4px -4px 10px var(--shadow-light);
-      --radius-xl:30px;--radius-lg:20px;--radius-md:14px;
-      --transition:all .3s cubic-bezier(.25,.8,.25,1);
-      --font-main:'Nunito',sans-serif;--font-accent:'Poppins',sans-serif;
-    }
-    [data-theme="dark"]{
-      --bg:#1e2030;--bg2:#252840;--bg3:#2d3154;
-      --shadow-dark:#151726;--shadow-light:#272b45;
-      --text-main:#e0e0ff;--text-sub:#9fa8c7;--text-muted:#5a6080;
-    }
-    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-    html,body{height:100%;overflow:hidden;}
-    body{font-family:var(--font-main);background:var(--bg);color:var(--text-main);transition:background .4s,color .4s;}
-    ::-webkit-scrollbar{width:4px;}
-    ::-webkit-scrollbar-track{background:transparent;}
-    ::-webkit-scrollbar-thumb{background:var(--text-muted);border-radius:2px;}
-    #app{width:100%;height:100%;display:flex;flex-direction:column;}
-
-    /* SPLASH */
-    #splash{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s ease,visibility .6s ease;}
-    #splash.hide{opacity:0;visibility:hidden;}
-    .splash-logo{font-size:3.5rem;font-family:var(--font-accent);font-weight:700;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:splashPop .8s cubic-bezier(.175,.885,.32,1.275) both;}
-    .splash-sub{margin-top:12px;color:var(--text-sub);font-size:.95rem;animation:fadeInUp .6s .3s both;}
-    .splash-bar{margin-top:32px;width:160px;height:4px;background:var(--bg2);border-radius:2px;overflow:hidden;}
-    .splash-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));border-radius:2px;animation:splashLoad 1.4s ease forwards;}
-    @keyframes splashPop{0%{transform:scale(.4);opacity:0;}100%{transform:scale(1);opacity:1;}}
-    @keyframes splashLoad{0%{width:0%;}60%{width:70%;}100%{width:100%;}}
-    @keyframes fadeInUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
-
-    /* PAGES */
-    #pages{flex:1;overflow:hidden;position:relative;}
-    .page{position:absolute;inset:0;overflow-y:auto;padding:20px 16px 80px;opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .35s ease,transform .35s ease;}
-    .page.active{opacity:1;pointer-events:all;transform:translateY(0);}
-
-    /* BOTTOM NAV */
-    #bottom-nav{display:flex;background:var(--bg);box-shadow:0 -4px 20px rgba(0,0,0,.06);padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:100;}
-    .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.62rem;color:var(--text-muted);cursor:pointer;transition:var(--transition);padding:4px 0;background:none;border:none;font-family:var(--font-main);}
-    .nav-item i{font-size:1.2rem;transition:var(--transition);}
-    .nav-item.active{color:var(--accent-1);}
-    .nav-item.active i{transform:translateY(-3px) scale(1.15);filter:drop-shadow(0 2px 6px var(--accent-1));}
-
-    /* NM COMPONENTS */
-    .nm-card{background:var(--bg);border-radius:var(--radius-xl);box-shadow:var(--nm-out);padding:20px;}
-    .nm-btn{background:var(--bg);border:none;border-radius:var(--radius-md);box-shadow:var(--nm-out);color:var(--text-main);font-family:var(--font-main);font-size:.9rem;font-weight:600;cursor:pointer;padding:10px 18px;transition:var(--transition);position:relative;overflow:hidden;}
-    .nm-btn:active{box-shadow:var(--nm-in);}
-    .nm-input{background:var(--bg2);border:none;border-radius:var(--radius-md);box-shadow:var(--nm-in);color:var(--text-main);font-family:var(--font-main);font-size:.9rem;padding:12px 16px;width:100%;outline:none;transition:var(--transition);}
-    .nm-input:focus{box-shadow:inset 4px 4px 10px var(--shadow-dark),inset -4px -4px 10px var(--shadow-light),0 0 0 2px var(--accent-1);}
-
-    /* HOME */
-    .home-header{text-align:center;padding:10px 0 20px;position:relative;}
-    .home-title{font-family:var(--font-accent);font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;}
-    #home-clock{font-size:3rem;font-weight:800;letter-spacing:2px;margin:12px 0 4px;font-family:var(--font-accent);background:linear-gradient(135deg,var(--accent-1),var(--accent-2),var(--c-pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-    #home-date{color:var(--text-sub);font-size:.9rem;margin-bottom:20px;}
-    #homeCanvas{position:absolute;inset:0;pointer-events:none;border-radius:var(--radius-xl);opacity:.5;}
-    .home-top-btns{position:absolute;right:0;top:10px;display:flex;gap:8px;}
-    .icon-btn{background:var(--bg);border:none;border-radius:50%;width:40px;height:40px;box-shadow:var(--nm-out);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:var(--transition);color:var(--text-main);}
-    .icon-btn:active{box-shadow:var(--nm-in);}
-    .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;}
-    .home-card{background:var(--bg);border-radius:var(--radius-xl);box-shadow:var(--nm-out);padding:24px 16px;text-align:center;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;animation:cardPop .5s cubic-bezier(.175,.885,.32,1.275) both;}
-    .home-card:nth-child(1){animation-delay:.05s;}.home-card:nth-child(2){animation-delay:.1s;}.home-card:nth-child(3){animation-delay:.15s;}.home-card:nth-child(4){animation-delay:.2s;}
-    .home-card:active{box-shadow:var(--nm-in);transform:scale(.97);}
-    .home-card .card-icon{font-size:2.2rem;margin-bottom:10px;display:block;transition:var(--transition);}
-    .home-card:hover .card-icon{transform:scale(1.15) rotate(-5deg);}
-    .home-card .card-title{font-weight:700;font-size:.95rem;margin-bottom:4px;}
-    .home-card .card-desc{font-size:.75rem;color:var(--text-sub);}
-    .home-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.15) 0%,transparent 60%);opacity:0;transition:opacity .3s;}
-    .home-card:hover::before{opacity:1;}
-    .card-accent{position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 var(--radius-xl) var(--radius-xl);}
-    .accent-1{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));}
-    .accent-2{background:linear-gradient(90deg,var(--accent-2),var(--c-green));}
-    .accent-3{background:linear-gradient(90deg,var(--c-green),var(--accent-2));}
-    .accent-4{background:linear-gradient(90deg,var(--c-orange),var(--c-yellow));}
-    @keyframes cardPop{0%{opacity:0;transform:scale(.7);}100%{opacity:1;transform:scale(1);}}
-
-    /* THEME MODAL */
-    .theme-section{margin-bottom:20px;}
-    .theme-section-title{font-weight:700;font-size:.9rem;color:var(--text-sub);margin-bottom:12px;}
-    .preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-    .preset-item{border-radius:var(--radius-lg);padding:12px 8px;text-align:center;cursor:pointer;transition:var(--transition);border:2px solid transparent;box-shadow:var(--nm-out);}
-    .preset-item.selected{border-color:var(--accent-1);}
-    .preset-item:active{transform:scale(.95);}
-    .preset-swatch{width:40px;height:40px;border-radius:50%;margin:0 auto 8px;box-shadow:0 4px 12px rgba(0,0,0,.15);}
-    .preset-name{font-size:.78rem;font-weight:700;}
-    .color-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
-    .color-row label{flex:1;font-size:.88rem;font-weight:600;}
-    .color-picker{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg3);cursor:pointer;-webkit-appearance:none;appearance:none;background:none;padding:0;overflow:hidden;}
-    .color-picker::-webkit-color-swatch-wrapper{padding:0;}
-    .color-picker::-webkit-color-swatch{border:none;border-radius:50%;}
-    .toggle-row{display:flex;align-items:center;gap:12px;}
-    .toggle-row label{flex:1;font-size:.88rem;font-weight:600;}
-    .toggle-switch{position:relative;width:52px;height:28px;flex-shrink:0;}
-    .toggle-switch input{opacity:0;width:0;height:0;}
-    .toggle-slider{position:absolute;inset:0;border-radius:14px;background:var(--bg2);box-shadow:var(--nm-in);cursor:pointer;transition:.3s;}
-    .toggle-slider:before{content:'';position:absolute;width:20px;height:20px;border-radius:50%;left:4px;top:4px;background:var(--text-muted);box-shadow:2px 2px 6px rgba(0,0,0,.2);transition:.3s;}
-    input:checked+.toggle-slider{background:var(--accent-1);}
-    input:checked+.toggle-slider:before{transform:translateX(24px);background:#fff;}
-
-    /* PAGE HEADER */
-    .page-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
-    .back-btn{background:var(--bg);border:none;border-radius:50%;width:40px;height:40px;box-shadow:var(--nm-out);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-main);font-size:1rem;transition:var(--transition);flex-shrink:0;}
-    .back-btn:active{box-shadow:var(--nm-in);}
-    .page-title{font-family:var(--font-accent);font-size:1.3rem;font-weight:700;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-
-    /* BGM */
-    .bgm-tabs{display:flex;gap:8px;margin-bottom:16px;}
-    .bgm-tab{flex:1;padding:10px;border:none;border-radius:var(--radius-md);background:var(--bg2);color:var(--text-sub);font-family:var(--font-main);font-weight:600;font-size:.85rem;cursor:pointer;transition:var(--transition);}
-    .bgm-tab.active{background:var(--bg);box-shadow:var(--nm-out);color:var(--accent-1);}
-    .bgm-pane{display:none;}.bgm-pane.active{display:block;}
-    .bgm-import-zone{border:2px dashed var(--text-muted);border-radius:var(--radius-lg);padding:20px;text-align:center;cursor:pointer;transition:var(--transition);margin-bottom:16px;color:var(--text-sub);}
-    .bgm-import-zone:hover{border-color:var(--accent-1);color:var(--accent-1);}
-    .bgm-import-zone i{font-size:2rem;margin-bottom:8px;display:block;}
-    .bgm-album{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;box-shadow:0 8px 24px rgba(0,0,0,.15);transition:transform .3s;}
-    .bgm-album.spin{animation:albumSpin 8s linear infinite;}
-    @keyframes albumSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-    .bgm-track-name{text-align:center;font-weight:700;font-size:1rem;margin-bottom:4px;}
-    .bgm-track-genre{text-align:center;font-size:.8rem;color:var(--text-sub);margin-bottom:16px;}
-    .bgm-seek-wrap{margin-bottom:8px;}
-    .bgm-seek{width:100%;height:4px;border-radius:2px;background:var(--bg2);outline:none;-webkit-appearance:none;cursor:pointer;}
-    .bgm-seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent-1);box-shadow:0 2px 8px rgba(0,0,0,.2);}
-    .bgm-time{display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-muted);margin-bottom:16px;}
-    .bgm-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;}
-    .bgm-ctrl-btn{background:var(--bg);border:none;border-radius:50%;box-shadow:var(--nm-out);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-main);transition:var(--transition);}
-    .bgm-ctrl-btn:active{box-shadow:var(--nm-in);}
-    .bgm-ctrl-btn.sm{width:38px;height:38px;font-size:.85rem;}
-    .bgm-ctrl-btn.lg{width:54px;height:54px;font-size:1.3rem;color:var(--accent-1);}
-    .bgm-ctrl-btn.active{color:var(--accent-1);}
-    .bgm-vol-wrap{display:flex;align-items:center;gap:10px;}
-    .bgm-vol-wrap i{color:var(--text-sub);font-size:.9rem;width:16px;}
-    .bgm-vol{flex:1;height:4px;border-radius:2px;background:var(--bg2);-webkit-appearance:none;outline:none;cursor:pointer;}
-    .bgm-vol::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent-2);box-shadow:0 2px 6px rgba(0,0,0,.2);}
-    .bgm-pl-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-md);cursor:pointer;transition:var(--transition);margin-bottom:8px;background:var(--bg2);}
-    .bgm-pl-item.active{background:var(--bg);box-shadow:var(--nm-out);}
-    .bgm-pl-item .pl-emoji{font-size:1.3rem;flex-shrink:0;}
-    .bgm-pl-item .pl-info{flex:1;min-width:0;}
-    .bgm-pl-item .pl-name{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .bgm-pl-item .pl-dur{font-size:.75rem;color:var(--text-muted);}
-    .bgm-pl-item .pl-actions{display:flex;gap:6px;flex-shrink:0;}
-    .bgm-pl-item .pl-icon-btn{background:none;border:none;cursor:pointer;font-size:.85rem;padding:4px;transition:var(--transition);color:var(--text-muted);}
-    .bgm-pl-item .pl-icon-btn.fav.on{color:var(--c-pink);}
-    .bgm-pl-item .pl-icon-btn:hover{color:var(--accent-1);}
-    .bgm-pl-item .pl-icon-btn.del:hover{color:var(--c-red);}
-    .pl-create-row{display:flex;gap:8px;margin-bottom:14px;}
-    .pl-create-row .nm-input{flex:1;padding:10px 14px;font-size:.85rem;}
-    .pl-card{background:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--nm-out);padding:14px 16px;margin-bottom:10px;}
-    .pl-card-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
-    .pl-card-name{flex:1;font-weight:700;font-size:.92rem;}
-    .pl-card-count{font-size:.75rem;color:var(--text-muted);}
-    .pl-card-actions{display:flex;gap:6px;}
-    .pl-card-btn{background:none;border:none;cursor:pointer;font-size:.85rem;color:var(--text-muted);padding:4px;transition:var(--transition);}
-    .pl-card-btn:hover{color:var(--accent-1);}
-    .pl-card-btn.del:hover{color:var(--c-red);}
-    .pl-card-btn.play-btn{color:var(--c-green);}
-    .pl-track-list{display:flex;flex-direction:column;gap:4px;}
-    .pl-track-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--radius-md);background:var(--bg2);font-size:.82rem;}
-    .pl-track-item .ti-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .pl-track-item .ti-rm{background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:.78rem;padding:2px;transition:var(--transition);}
-    .pl-track-item .ti-rm:hover{color:var(--c-red);}
-    .atp-list{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
-    .atp-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-md);background:var(--bg2);cursor:pointer;transition:var(--transition);}
-    .atp-item:hover{background:var(--bg3);}
-    .atp-item.selected{background:var(--bg);box-shadow:var(--nm-out);}
-    .atp-check{color:var(--accent-1);font-size:.9rem;width:16px;}
-    .atp-name{flex:1;font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .bgm-empty{text-align:center;padding:32px 16px;color:var(--text-muted);font-size:.9rem;}
-    .bgm-empty i{font-size:2.5rem;display:block;margin-bottom:12px;opacity:.4;}
-
-    /* MEMO */
-    .memo-toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:var(--bg2);border-radius:var(--radius-md) var(--radius-md) 0 0;box-shadow:var(--nm-in);}
-    .mt-btn{background:var(--bg);border:none;border-radius:8px;box-shadow:var(--nm-out);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.85rem;color:var(--text-main);transition:var(--transition);flex-shrink:0;}
-    .mt-btn:active{box-shadow:var(--nm-in);}
-    .mt-btn.active{color:var(--accent-1);box-shadow:var(--nm-in);}
-    .mt-color-btn{background:none;border:2px solid var(--bg3);border-radius:50%;width:26px;height:26px;cursor:pointer;transition:var(--transition);flex-shrink:0;align-self:center;}
-    .mt-color-btn.active-color{border-color:var(--accent-1);transform:scale(1.2);}
-    .mt-sep{width:1px;background:var(--bg3);margin:2px;align-self:stretch;}
-    .memo-editor{min-height:120px;padding:14px;background:var(--bg2);border-radius:0 0 var(--radius-md) var(--radius-md);box-shadow:var(--nm-in);outline:none;line-height:1.7;font-size:.93rem;color:var(--text-main);word-break:break-all;}
-    .memo-editor:empty:before{content:attr(data-placeholder);color:var(--text-muted);}
-    .memo-add-card{margin-bottom:16px;}
-    .memo-save-btn{width:100%;padding:12px;margin-top:10px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border:none;border-radius:var(--radius-md);color:#fff;font-family:var(--font-main);font-weight:700;font-size:.95rem;cursor:pointer;transition:var(--transition);box-shadow:0 4px 15px rgba(0,0,0,.1);}
-    .memo-save-btn:active{transform:scale(.97);}
-    .memo-list{display:flex;flex-direction:column;gap:12px;}
-    .memo-item{background:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--nm-out);padding:16px;animation:fadeInUp .3s ease;}
-    .memo-item-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
-    .memo-item-title{flex:1;font-weight:700;font-size:.95rem;}
-    .memo-item-edit{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.88rem;padding:2px;transition:var(--transition);}
-    .memo-item-edit:hover{color:var(--accent-2);}
-    .memo-item-del{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.9rem;padding:2px;transition:var(--transition);}
-    .memo-item-del:hover{color:var(--c-red);}
-    .memo-item-body{font-size:.88rem;line-height:1.6;word-break:break-all;}
-    .memo-item-date{font-size:.72rem;color:var(--text-muted);margin-top:8px;}
-    .memo-modal-toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:var(--bg2);border-radius:var(--radius-md) var(--radius-md) 0 0;}
-    .memo-modal-editor{min-height:150px;padding:14px;background:var(--bg2);border-radius:0 0 var(--radius-md) var(--radius-md);outline:none;line-height:1.7;font-size:.93rem;color:var(--text-main);word-break:break-all;margin-bottom:14px;}
-
-    /* CALENDAR */
-    .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
-    .cal-month{font-family:var(--font-accent);font-size:1.2rem;font-weight:700;}
-    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
-    .cal-dow{text-align:center;font-size:.72rem;font-weight:700;padding:6px 0;color:var(--text-muted);}
-    .cal-dow:first-child{color:var(--c-red);}.cal-dow:last-child{color:var(--c-blue);}
-    .cal-cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:var(--radius-md);font-size:.8rem;cursor:pointer;transition:var(--transition);gap:2px;}
-    .cal-cell:not(.empty):hover{background:var(--bg2);}
-    .cal-cell.today{background:var(--bg);box-shadow:var(--nm-out);color:var(--accent-1);font-weight:800;}
-    .cal-cell.sun{color:var(--c-red);}.cal-cell.sat{color:var(--c-blue);}
-    .cal-cell .dot{width:5px;height:5px;border-radius:50%;background:var(--accent-1);}
-    .cal-cell.empty{cursor:default;}
-
-    /* MODAL */
-    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:16px;}
-    .modal-overlay.open{display:flex;}
-    .modal-box{background:var(--bg);border-radius:var(--radius-xl);box-shadow:0 20px 60px rgba(0,0,0,.2);padding:24px;width:min(400px,100%);max-height:90vh;overflow-y:auto;animation:modalPop .3s cubic-bezier(.175,.885,.32,1.275);}
-    @keyframes modalPop{from{transform:scale(.8);opacity:0;}to{transform:scale(1);opacity:1;}}
-    .modal-title{font-weight:700;font-size:1.05rem;margin-bottom:14px;}
-    .modal-textarea{width:100%;min-height:100px;resize:vertical;background:var(--bg2);border:none;border-radius:var(--radius-md);box-shadow:var(--nm-in);color:var(--text-main);font-family:var(--font-main);font-size:.9rem;padding:12px;outline:none;margin-bottom:14px;}
-    .modal-btns{display:flex;gap:10px;}
-    .modal-btns .nm-btn{flex:1;text-align:center;}
-    .modal-save{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;box-shadow:0 4px 15px rgba(0,0,0,.1);}
-
-    /* WEATHER */
-    .weather-main{text-align:center;margin-bottom:20px;}
-    .weather-main-icon{font-size:5rem;display:block;margin-bottom:8px;animation:weatherBounce 3s ease-in-out infinite;}
-    @keyframes weatherBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
-    .weather-temp{font-size:3.5rem;font-weight:800;font-family:var(--font-accent);background:linear-gradient(135deg,var(--c-orange),var(--c-yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-    .weather-desc{color:var(--text-sub);font-size:.95rem;margin:4px 0 12px;}
-    .weather-hl{display:flex;justify-content:center;gap:16px;font-size:.85rem;color:var(--text-sub);}
-    .weather-hl .hi{color:var(--c-red);}.weather-hl .lo{color:var(--c-blue);}
-    .weather-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;}
-    .weather-stat{background:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--nm-out);padding:14px;text-align:center;}
-    .weather-stat i{font-size:1.2rem;margin-bottom:6px;display:block;}
-    .weather-stat .val{font-weight:700;font-size:.9rem;}
-    .weather-stat .lbl{font-size:.72rem;color:var(--text-muted);}
-    .weather-api-status{font-size:.75rem;text-align:center;margin-bottom:12px;padding:8px 12px;border-radius:var(--radius-md);background:var(--bg2);}
-    .weather-api-status.ok{color:var(--c-green);}
-    .weather-api-status.loading{color:var(--c-yellow);}
-    .weather-api-status.err{color:var(--c-red);}
-    .weather-select-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
-    .weather-select-row select{flex:1;min-width:130px;padding:10px 12px;font-size:.88rem;}
-    .weather-weekly{margin-top:4px;}
-    .weather-weekly h3{font-size:.9rem;font-weight:700;margin-bottom:12px;color:var(--text-sub);}
-    .weekly-grid{display:flex;flex-direction:column;gap:8px;}
-    .weekly-item{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:var(--radius-md);padding:10px 12px;}
-    .weekly-item .w-day{width:44px;font-size:.8rem;font-weight:600;color:var(--text-sub);flex-shrink:0;}
-    .weekly-item .w-icon{font-size:1.2rem;width:26px;text-align:center;flex-shrink:0;}
-    .weekly-item .w-desc{flex:1;font-size:.75rem;color:var(--text-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .weekly-item .w-pop{font-size:.75rem;color:var(--accent-1);width:36px;text-align:center;flex-shrink:0;}
-    .weekly-item .w-temps{font-size:.8rem;display:flex;gap:4px;flex-shrink:0;}
-    .weekly-item .w-temps .hi{color:var(--c-red);font-weight:600;}
-    .weekly-item .w-temps .lo{color:var(--c-blue);}
-
-    /* RIPPLE & TOAST */
-    .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rippleAnim .5s linear;pointer-events:none;}
-    @keyframes rippleAnim{to{transform:scale(4);opacity:0;}}
-    #toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text-main);color:var(--bg);padding:10px 20px;border-radius:24px;font-size:.85rem;font-weight:600;opacity:0;transition:.3s;z-index:9999;white-space:nowrap;pointer-events:none;}
-    #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-  </style>
+<style>
+:root{
+  --bg:#eef0f5;--bg2:#e4e8f0;--bg3:#dde2ec;
+  --shadow-dark:#d1d4dc;--shadow-light:#ffffff;
+  --text-main:#2d3436;--text-sub:#636e72;--text-muted:#b2bec3;
+  --c-purple:#a29bfe;--c-blue:#74b9ff;--c-green:#55efc4;
+  --c-orange:#fd9644;--c-yellow:#fdcb6e;--c-pink:#fd79a8;--c-red:#e17055;
+  --accent-1:#a29bfe;--accent-2:#74b9ff;
+  --nm-out:8px 8px 18px var(--shadow-dark),-8px -8px 18px var(--shadow-light);
+  --nm-in:inset 4px 4px 10px var(--shadow-dark),inset -4px -4px 10px var(--shadow-light);
+  --radius-xl:30px;--radius-lg:20px;--radius-md:14px;
+  --transition:all .3s cubic-bezier(.25,.8,.25,1);
+  --font-main:'Nunito',sans-serif;--font-accent:'Poppins',sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#1e2030;--bg2:#252840;--bg3:#2d3154;
+  --shadow-dark:#151726;--shadow-light:#272b45;
+  --text-main:#e0e0ff;--text-sub:#9fa8c7;--text-muted:#5a6080;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:var(--font-main);background:var(--bg);color:var(--text-main);transition:background .4s,color .4s;}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s,transform .6s;}
+#splash.hide{opacity:0;transform:scale(1.05);pointer-events:none;}
+.splash-logo{font-family:var(--font-accent);font-size:2.4rem;font-weight:700;color:#fff;letter-spacing:2px;margin-bottom:8px;animation:splashPop .6s ease;}
+.splash-sub{color:rgba(255,255,255,.75);font-size:.95rem;margin-bottom:40px;}
+.splash-bar{width:180px;height:4px;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden;}
+.splash-bar-fill{height:100%;background:#fff;border-radius:4px;animation:barFill 1.8s ease forwards;}
+@keyframes barFill{from{width:0}to{width:100%}}
+@keyframes splashPop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+#app{height:100%;display:flex;flex-direction:column;overflow:hidden;}
+#pages{flex:1;overflow:hidden;position:relative;}
+.page{position:absolute;inset:0;overflow-y:auto;padding:16px 16px 90px;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;}
+.page.active{opacity:1;transform:translateX(0);pointer-events:all;}
+.page-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-top:8px;}
+.page-title{font-family:var(--font-accent);font-size:1.3rem;font-weight:700;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.back-btn{width:38px;height:38px;border:none;border-radius:50%;background:var(--bg);box-shadow:var(--nm-out);cursor:pointer;color:var(--text-sub);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:var(--transition);}
+.back-btn:active{box-shadow:var(--nm-in);}
+#bottom-nav{height:68px;background:var(--bg);box-shadow:0 -4px 20px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-around;padding:0 8px;position:relative;z-index:100;}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:transparent;cursor:pointer;padding:8px 4px;border-radius:var(--radius-md);transition:var(--transition);color:var(--text-muted);}
+.nav-btn.active{color:var(--accent-1);}
+.nav-btn i{font-size:1.2rem;}
+.nav-btn span{font-size:.65rem;font-weight:600;}
+.nav-btn:active{transform:scale(.92);}
+.nm-card{background:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--nm-out);padding:18px;margin-bottom:14px;transition:var(--transition);}
+.nm-btn{border:none;border-radius:var(--radius-md);background:var(--bg);box-shadow:var(--nm-out);color:var(--text-main);font-family:var(--font-main);font-size:.9rem;font-weight:600;cursor:pointer;padding:10px 18px;transition:var(--transition);position:relative;overflow:hidden;}
+.nm-btn:active{box-shadow:var(--nm-in);}
+.nm-btn.accent{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;box-shadow:0 4px 14px rgba(162,155,254,.4);}
+.nm-input{border:none;outline:none;border-radius:var(--radius-md);background:var(--bg);box-shadow:var(--nm-in);color:var(--text-main);font-family:var(--font-main);font-size:.9rem;padding:10px 14px;width:100%;transition:var(--transition);}
+.nm-input:focus{box-shadow:inset 4px 4px 10px var(--shadow-dark),inset -4px -4px 10px var(--shadow-light),0 0 0 2px var(--accent-1);}
+.home-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-top:12px;}
+.home-greeting{font-family:var(--font-accent);font-size:1.5rem;font-weight:700;}
+.home-greeting span{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.home-actions{display:flex;gap:8px;}
+.icon-btn{width:40px;height:40px;border:none;border-radius:50%;background:var(--bg);box-shadow:var(--nm-out);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:var(--transition);}
+.icon-btn:active{box-shadow:var(--nm-in);}
+.clock-card{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border-radius:var(--radius-xl);padding:22px 24px;color:#fff;margin-bottom:14px;box-shadow:0 8px 24px rgba(162,155,254,.35);}
+.clock-time{font-family:var(--font-accent);font-size:2.8rem;font-weight:700;letter-spacing:2px;}
+.clock-date{font-size:.9rem;opacity:.85;margin-top:4px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.mini-card{background:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--nm-out);padding:16px;cursor:pointer;transition:var(--transition);text-align:center;}
+.mini-card:active{box-shadow:var(--nm-in);transform:scale(.97);}
+.mini-card .mc-icon{font-size:1.8rem;margin-bottom:6px;}
+.mini-card .mc-label{font-size:.78rem;font-weight:600;color:var(--text-sub);}
+.mini-card .mc-val{font-size:1.1rem;font-weight:700;color:var(--text-main);margin-top:2px;}
+.player-area{background:var(--bg);border-radius:var(--radius-xl);box-shadow:var(--nm-out);padding:20px;margin-bottom:14px;}
+.player-cover{width:120px;height:120px;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--accent-1),var(--accent-2));margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:3rem;box-shadow:0 8px 20px rgba(162,155,254,.4);overflow:hidden;}
+.player-cover img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg);}
+.player-cover.playing{animation:rotateCover 8s linear infinite;}
+@keyframes rotateCover{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.player-title{text-align:center;font-weight:700;font-size:1rem;margin-bottom:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.player-artist{text-align:center;font-size:.8rem;color:var(--text-sub);margin-bottom:14px;}
+.progress-bar{width:100%;height:6px;background:var(--bg2);border-radius:4px;margin-bottom:8px;cursor:pointer;position:relative;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));border-radius:4px;width:0%;transition:width .1s;}
+.time-row{display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-muted);margin-bottom:14px;}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:14px;}
+.ctrl-btn{width:42px;height:42px;border:none;border-radius:50%;background:var(--bg);box-shadow:var(--nm-out);cursor:pointer;font-size:1rem;color:var(--text-main);display:flex;align-items:center;justify-content:center;transition:var(--transition);position:relative;}
+.ctrl-btn:active{box-shadow:var(--nm-in);}
+.ctrl-btn.main-play{width:56px;height:56px;font-size:1.3rem;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;box-shadow:0 4px 14px rgba(162,155,254,.4);}
+.ctrl-btn.active{color:var(--accent-1);}
+.vol-row{display:flex;align-items:center;gap:10px;margin-top:14px;}
+.vol-slider{flex:1;height:4px;accent-color:var(--accent-1);}
+.search-wrap{position:relative;margin-bottom:12px;}
+.search-wrap .fa-search{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.9rem;pointer-events:none;}
+.search-input{padding-left:38px !important;}
+.search-clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:transparent;border:none;cursor:pointer;color:var(--text-muted);font-size:.9rem;}
+.search-count{font-size:.75rem;color:var(--text-sub);text-align:right;margin-bottom:6px;padding-right:4px;}
+.player-tabs{display:flex;border-radius:var(--radius-md);background:var(--bg2);box-shadow:var(--nm-in);padding:4px;gap:4px;margin-bottom:12px;}
+.player-tab{flex:1;text-align:center;padding:7px 0;font-size:.78rem;font-weight:600;border:none;background:transparent;cursor:pointer;border-radius:10px;color:var(--text-sub);transition:var(--transition);}
+.player-tab.active{background:var(--bg);box-shadow:var(--nm-out);color:var(--accent-1);}
+.track-list{display:flex;flex-direction:column;gap:6px;}
+.track-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-md);background:var(--bg);box-shadow:var(--nm-out);cursor:pointer;transition:var(--transition);}
+.track-item:active{box-shadow:var(--nm-in);}
+.track-item.active-track{background:linear-gradient(135deg,rgba(162,155,254,.15),rgba(116,185,255,.15));border:1.5px solid var(--accent-1);}
+.track-thumb{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;overflow:hidden;}
+.track-thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+.track-info{flex:1;overflow:hidden;}
+.track-name{font-size:.88rem;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.track-dur{font-size:.74rem;color:var(--text-sub);}
+.track-actions{display:flex;gap:2px;flex-shrink:0;}
+.track-fav{background:transparent;border:none;cursor:pointer;font-size:.9rem;color:var(--text-muted);padding:5px 4px;border-radius:6px;transition:var(--transition);}
+.track-fav.on{color:#e17055;}
+mark{background:linear-gradient(135deg,rgba(162,155,254,.4),rgba(116,185,255,.4));color:var(--text-main);border-radius:3px;padding:0 2px;}
+.memo-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:10px;background:var(--bg2);border-radius:var(--radius-md);}
+.tb-btn{width:32px;height:32px;border:none;border-radius:8px;background:var(--bg);box-shadow:var(--nm-out);cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:var(--transition);color:var(--text-main);}
+.tb-btn:active,.tb-btn.on{box-shadow:var(--nm-in);color:var(--accent-1);}
+.memo-editor{min-height:100px;padding:12px;border-radius:var(--radius-md);background:var(--bg);box-shadow:var(--nm-in);outline:none;font-family:var(--font-main);font-size:.9rem;line-height:1.6;color:var(--text-main);}
+.memo-list{display:flex;flex-direction:column;gap:10px;}
+.memo-card{background:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--nm-out);padding:14px;}
+.memo-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.memo-card-date{font-size:.75rem;color:var(--text-muted);}
+.memo-card-actions{display:flex;gap:6px;}
+.memo-action-btn{background:transparent;border:none;cursor:pointer;font-size:.9rem;color:var(--text-sub);padding:2px 6px;border-radius:6px;}
+.memo-card-body{font-size:.88rem;line-height:1.5;word-break:break-word;}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.cal-month{font-family:var(--font-accent);font-size:1.2rem;font-weight:700;}
+.cal-nav-btn{width:36px;height:36px;border:none;border-radius:50%;background:var(--bg);box-shadow:var(--nm-out);cursor:pointer;font-size:.9rem;color:var(--text-main);display:flex;align-items:center;justify-content:center;transition:var(--transition);}
+.cal-nav-btn:active{box-shadow:var(--nm-in);}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:.72rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-day{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.82rem;cursor:pointer;transition:var(--transition);position:relative;}
+.cal-day:hover{background:var(--bg2);}
+.cal-day.today{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;box-shadow:0 4px 12px rgba(162,155,254,.4);}
+.cal-day.has-note::after{content:'';width:5px;height:5px;background:var(--accent-2);border-radius:50%;position:absolute;bottom:3px;}
+.cal-day.other-month{color:var(--text-muted);}
+.weather-api-status{font-size:.78rem;padding:6px 12px;border-radius:var(--radius-md);margin-bottom:12px;font-weight:600;}
+.weather-api-status.ok{background:rgba(0,184,148,.13);color:#00b894;}
+.weather-api-status.dummy{background:rgba(253,203,110,.13);color:#e67e22;}
+.weather-main{text-align:center;padding:24px;}
+.weather-main-icon{font-size:4rem;display:block;margin-bottom:8px;}
+.weather-temp{font-family:var(--font-accent);font-size:2.4rem;font-weight:700;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.weather-desc{font-size:.9rem;color:var(--text-sub);margin:6px 0 12px;}
+.weather-hl{display:flex;justify-content:center;gap:20px;font-size:.88rem;}
+.weather-hl .hi{color:#e17055;font-weight:700;}
+.weather-hl .lo{color:#74b9ff;font-weight:700;}
+.weather-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.weather-stat{background:var(--bg);border-radius:var(--radius-lg);box-shadow:var(--nm-out);padding:14px 8px;text-align:center;}
+.weather-stat i{font-size:1.3rem;margin-bottom:6px;display:block;}
+.weather-stat .val{font-size:.88rem;font-weight:700;margin-bottom:2px;}
+.weather-stat .lbl{font-size:.7rem;color:var(--text-muted);}
+.weather-weekly h3{font-size:.95rem;font-weight:700;margin-bottom:12px;}
+.weekly-grid{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;}
+.week-item{flex:0 0 70px;text-align:center;padding:10px 6px;background:var(--bg2);border-radius:var(--radius-md);}
+.week-item .icon{font-size:1.4rem;}
+.week-item .temp{font-size:.72rem;font-weight:600;margin:4px 0 2px;}
+.week-item .lbl{font-size:.68rem;color:var(--text-sub);}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;z-index:500;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{width:100%;max-width:480px;background:var(--bg);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:24px 20px 36px;transform:translateY(40px);transition:transform .35s ease;max-height:85vh;overflow-y:auto;}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+.modal-title{font-family:var(--font-accent);font-size:1.1rem;font-weight:700;margin-bottom:16px;}
+.modal-input{width:100%;margin-bottom:10px;}
+.theme-section{margin-bottom:18px;}
+.theme-section-title{font-size:.8rem;font-weight:700;color:var(--text-sub);margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px;}
+.preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.preset-btn{border:none;border-radius:var(--radius-md);padding:12px 8px;cursor:pointer;font-size:.78rem;font-weight:600;transition:var(--transition);box-shadow:var(--nm-out);}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;}
+.toggle-switch{position:relative;display:inline-block;width:48px;height:26px;}
+.toggle-switch input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;inset:0;background:var(--bg2);border-radius:20px;cursor:pointer;transition:.3s;box-shadow:var(--nm-in);}
+.toggle-slider::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:var(--text-muted);border-radius:50%;transition:.3s;}
+.toggle-switch input:checked+.toggle-slider{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));}
+.toggle-switch input:checked+.toggle-slider::before{transform:translateX(22px);background:#fff;}
+.color-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.color-picker{width:44px;height:28px;border:none;border-radius:8px;cursor:pointer;background:transparent;padding:0;}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:10px 20px;border-radius:20px;font-size:.84rem;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap;}
+#toast.show{opacity:1;}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rippleAnim .5s linear;}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0;}}
+#particles{position:fixed;top:0;left:0;pointer-events:none;z-index:0;opacity:.35;}
+#app{position:relative;z-index:1;}
+.empty-state{text-align:center;padding:36px 20px;color:var(--text-muted);}
+.empty-state .es-icon{font-size:2.5rem;margin-bottom:10px;}
+.empty-state .es-msg{font-size:.88rem;line-height:1.6;}
+/* 保存進捗 */
+.save-progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));z-index:9998;transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.save-progress.show{transform:scaleX(1);}
+</style>
 </head>
 <body>
 
-<!-- SPLASH -->
 <div id="splash">
   <div class="splash-logo">✦ My Home</div>
   <div class="splash-sub">Your Personal Portal</div>
   <div class="splash-bar"><div class="splash-bar-fill"></div></div>
 </div>
 
+<canvas id="particles"></canvas>
+<div class="save-progress" id="saveProgress"></div>
+
 <div id="app">
   <div id="pages">
 
-    <!-- PAGE: HOME -->
+    <!-- HOME -->
     <div class="page active" id="page-home">
-      <div class="home-header nm-card" style="margin-bottom:16px;">
-        <canvas id="homeCanvas"></canvas>
-        <div class="home-top-btns">
-          <button class="icon-btn" onclick="openThemeModal()">⚙️</button>
-          <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <div class="home-header">
+        <div>
+          <div style="font-size:.8rem;color:var(--text-sub);">こんにちは👋</div>
+          <div class="home-greeting"><span>My Home</span></div>
         </div>
-        <div class="home-title">✦ My Home</div>
-        <div id="home-clock">00:00:00</div>
-        <div id="home-date">読み込み中...</div>
+        <div class="home-actions">
+          <button class="icon-btn" onclick="openThemeModal()">🎨</button>
+          <button class="icon-btn" id="themeBtn" onclick="toggleDark()">🌙</button>
+        </div>
       </div>
-      <div class="home-grid">
-        <div class="home-card" onclick="showPage('page-bgm');addRipple(event,this)">
-          <span class="card-icon">🎵</span>
-          <div class="card-title">BGM Player</div>
-          <div class="card-desc">音楽を楽しもう</div>
-          <div class="card-accent accent-1"></div>
+      <div class="clock-card">
+        <div class="clock-time" id="clockTime">00:00:00</div>
+        <div class="clock-date" id="clockDate">読み込み中...</div>
+      </div>
+      <div class="grid-2">
+        <div class="mini-card" onclick="showPage('page-bgm')">
+          <div class="mc-icon">🎵</div>
+          <div class="mc-label">BGM Player</div>
+          <div class="mc-val" id="homeNowPlaying">再生なし</div>
         </div>
-        <div class="home-card" onclick="showPage('page-memo');addRipple(event,this)">
-          <span class="card-icon">📝</span>
-          <div class="card-title">メモ帳</div>
-          <div class="card-desc">アイデアを記録</div>
-          <div class="card-accent accent-2"></div>
+        <div class="mini-card" onclick="showPage('page-weather')">
+          <div class="mc-icon" id="homeWeatherIcon">🌤</div>
+          <div class="mc-label">天気</div>
+          <div class="mc-val" id="homeWeatherTemp">--°C</div>
         </div>
-        <div class="home-card" onclick="showPage('page-calendar');addRipple(event,this)">
-          <span class="card-icon">📅</span>
-          <div class="card-title">カレンダー</div>
-          <div class="card-desc">予定を管理</div>
-          <div class="card-accent accent-3"></div>
+        <div class="mini-card" onclick="showPage('page-memo')">
+          <div class="mc-icon">📝</div>
+          <div class="mc-label">メモ</div>
+          <div class="mc-val" id="homeMemoCount">0件</div>
         </div>
-        <div class="home-card" onclick="showPage('page-weather');addRipple(event,this)">
-          <span class="card-icon">🌤</span>
-          <div class="card-title">天気</div>
-          <div class="card-desc">今日のお天気</div>
-          <div class="card-accent accent-4"></div>
+        <div class="mini-card" onclick="showPage('page-calendar')">
+          <div class="mc-icon">📅</div>
+          <div class="mc-label">カレンダー</div>
+          <div class="mc-val" id="homeCalToday">今日</div>
         </div>
       </div>
     </div>
 
-    <!-- PAGE: BGM -->
+    <!-- BGM -->
     <div class="page" id="page-bgm">
       <div class="page-header">
         <button class="back-btn" onclick="showPage('page-home')"><i class="fa fa-arrow-left"></i></button>
         <div class="page-title">🎵 BGM Player</div>
+        <button class="nm-btn accent" style="margin-left:auto;font-size:.8rem;padding:8px 14px;" onclick="bgmImport()">＋ 追加</button>
       </div>
-      <div class="bgm-tabs">
-        <button class="bgm-tab active" onclick="bgmSwitchTab('library',this)">📚 ライブラリ</button>
-        <button class="bgm-tab" onclick="bgmSwitchTab('favorites',this)">❤️ お気に入り</button>
-        <button class="bgm-tab" onclick="bgmSwitchTab('playlists',this)">🎧 プレイリスト</button>
-      </div>
-      <div class="nm-card" style="margin-bottom:16px;">
-        <div class="bgm-album" id="bgmAlbum">🎵</div>
-        <div class="bgm-track-name" id="bgmTrackName">— 曲を選択してください —</div>
-        <div class="bgm-track-genre" id="bgmTrackGenre">ファイルを追加して再生</div>
-        <div class="bgm-seek-wrap">
-          <input type="range" class="bgm-seek" id="bgmSeek" value="0" min="0" max="100" step="0.1" oninput="bgmPlayer.seek(this.value)"/>
+      <input type="file" id="bgmFileInput" accept="audio/*" multiple style="display:none" onchange="bgmHandleFiles(event)"/>
+      <div class="player-area">
+        <div class="player-cover" id="playerCover">🎵</div>
+        <div class="player-title" id="playerTitle">曲を選択してください</div>
+        <div class="player-artist" id="playerArtist">---</div>
+        <div class="progress-bar" id="progressBar" onclick="bgmSeek(event)">
+          <div class="progress-fill" id="progressFill"></div>
         </div>
-        <div class="bgm-time"><span id="bgmCurrent">0:00</span><span id="bgmDuration">0:00</span></div>
-        <div class="bgm-controls">
-          <button class="bgm-ctrl-btn sm" id="bgmShuffleBtn" onclick="bgmPlayer.toggleShuffle()"><i class="fa fa-random"></i></button>
-          <button class="bgm-ctrl-btn sm" onclick="bgmPlayer.prev()"><i class="fa fa-step-backward"></i></button>
-          <button class="bgm-ctrl-btn lg" id="bgmPlayBtn" onclick="bgmPlayer.togglePlay()"><i class="fa fa-play"></i></button>
-          <button class="bgm-ctrl-btn sm" onclick="bgmPlayer.next()"><i class="fa fa-step-forward"></i></button>
-          <button class="bgm-ctrl-btn sm" id="bgmRepeatBtn" onclick="bgmPlayer.toggleRepeat()"><i class="fa fa-redo"></i></button>
+        <div class="time-row"><span id="timeNow">0:00</span><span id="timeTot">0:00</span></div>
+        <div class="player-controls">
+          <button class="ctrl-btn" id="btnShuffle" onclick="bgmToggleShuffle()"><i class="fa fa-random"></i></button>
+          <button class="ctrl-btn" onclick="bgmPrev()"><i class="fa fa-step-backward"></i></button>
+          <button class="ctrl-btn main-play" id="btnPlay" onclick="bgmTogglePlay()"><i class="fa fa-play"></i></button>
+          <button class="ctrl-btn" onclick="bgmNext()"><i class="fa fa-step-forward"></i></button>
+          <button class="ctrl-btn" id="btnRepeat" onclick="bgmToggleRepeat()"><i class="fa fa-redo"></i></button>
         </div>
-        <div class="bgm-vol-wrap">
-          <i class="fa fa-volume-down"></i>
-          <input type="range" class="bgm-vol" id="bgmVol" value="80" min="0" max="100" oninput="bgmPlayer.setVolume(this.value)"/>
-          <i class="fa fa-volume-up"></i>
+        <div class="vol-row">
+          <i class="fa fa-volume-down" style="color:var(--text-muted)"></i>
+          <input type="range" class="vol-slider" min="0" max="1" step="0.01" value="0.8" oninput="bgmSetVolume(this.value)"/>
+          <i class="fa fa-volume-up" style="color:var(--text-muted)"></i>
         </div>
       </div>
-      <div class="bgm-pane active" id="pane-library">
-        <div class="bgm-import-zone" onclick="document.getElementById('bgmFileInput').click()">
-          <i class="fa fa-cloud-upload-alt"></i>タップしてMP3/MP4/WAVを追加
-          <div style="font-size:.75rem;margin-top:4px;color:var(--text-muted);">複数選択可</div>
-        </div>
-        <input type="file" id="bgmFileInput" accept="audio/*,video/mp4" multiple style="display:none" onchange="bgmPlayer.importFiles(this.files)"/>
-        <div class="nm-card" id="bgmLibraryEl"><div class="bgm-empty"><i class="fa fa-music"></i>ファイルを追加してください</div></div>
+      <div class="player-tabs">
+        <button class="player-tab active" id="tab-library" onclick="bgmSwitchTab('library')">📚 ライブラリ</button>
+        <button class="player-tab" id="tab-fav" onclick="bgmSwitchTab('fav')">❤️ お気に入り</button>
+        <button class="player-tab" id="tab-playlist" onclick="bgmSwitchTab('playlist')">📋 プレイリスト</button>
       </div>
-      <div class="bgm-pane" id="pane-favorites">
-        <div class="nm-card" id="bgmFavoritesEl"><div class="bgm-empty"><i class="fa fa-heart"></i>お気に入りがありません</div></div>
+      <div class="search-wrap">
+        <i class="fa fa-search"></i>
+        <input class="nm-input search-input" id="bgmSearchInput" type="search" placeholder="曲を検索..." oninput="bgmOnSearch()"/>
+        <button class="search-clear" id="bgmSearchClear" onclick="bgmClearSearch()" style="display:none;">✕</button>
       </div>
-      <div class="bgm-pane" id="pane-playlists">
-        <div class="nm-card" style="margin-bottom:14px;">
-          <div style="font-weight:700;font-size:.95rem;margin-bottom:10px;">新規プレイリスト作成</div>
-          <div class="pl-create-row">
-            <input type="text" class="nm-input" id="plNameInput" placeholder="プレイリスト名"/>
-            <button class="nm-btn" onclick="bgmPlayer.createPlaylist()"><i class="fa fa-plus"></i></button>
-          </div>
-        </div>
-        <div id="bgmPlaylistsEl"><div class="bgm-empty"><i class="fa fa-list"></i>プレイリストがありません</div></div>
-      </div>
+      <div class="search-count" id="bgmSearchCount"></div>
+      <div id="bgmTabContent"></div>
     </div>
 
-    <!-- Add to Playlist Modal -->
-    <div class="modal-overlay" id="atpModal">
-      <div class="modal-box">
-        <div class="modal-title" id="atpTitle">プレイリストを選択</div>
-        <div class="atp-list" id="atpList"></div>
-        <div class="modal-btns">
-          <button class="nm-btn" onclick="document.getElementById('atpModal').classList.remove('open')">キャンセル</button>
-          <button class="nm-btn modal-save" onclick="bgmPlayer.confirmAddToPlaylist()">追加</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- PAGE: MEMO -->
+    <!-- MEMO -->
     <div class="page" id="page-memo">
       <div class="page-header">
         <button class="back-btn" onclick="showPage('page-home')"><i class="fa fa-arrow-left"></i></button>
-        <div class="page-title">📝 メモ帳</div>
+        <div class="page-title">📝 メモ</div>
       </div>
-      <div class="nm-card memo-add-card">
-        <input type="text" class="nm-input" id="memoTitle" placeholder="タイトル" style="margin-bottom:10px;"/>
-        <div class="memo-toolbar" id="memoToolbar">
-          <button class="mt-btn" onclick="memoExec('bold')"><i class="fa fa-bold"></i></button>
-          <button class="mt-btn" onclick="memoExec('italic')"><i class="fa fa-italic"></i></button>
-          <button class="mt-btn" onclick="memoExec('underline')"><i class="fa fa-underline"></i></button>
-          <button class="mt-btn" onclick="memoExec('strikeThrough')"><i class="fa fa-strikethrough"></i></button>
-          <div class="mt-sep"></div>
-          <button class="mt-color-btn" style="background:#e17055;" onclick="memoColor('#e17055',this)"></button>
-          <button class="mt-color-btn" style="background:#74b9ff;" onclick="memoColor('#74b9ff',this)"></button>
-          <button class="mt-color-btn" style="background:#55efc4;" onclick="memoColor('#55efc4',this)"></button>
-          <button class="mt-color-btn" style="background:#fdcb6e;" onclick="memoColor('#fdcb6e',this)"></button>
-          <button class="mt-color-btn" style="background:#a29bfe;" onclick="memoColor('#a29bfe',this)"></button>
-          <button class="mt-color-btn" style="background:var(--text-main);border-color:var(--text-muted);" onclick="memoColorReset(this)"></button>
-          <div class="mt-sep"></div>
-          <button class="mt-btn" onclick="memoExec('undo')"><i class="fa fa-undo"></i></button>
-          <button class="mt-btn" onclick="memoExec('redo')"><i class="fa fa-redo"></i></button>
+      <div class="nm-card">
+        <div class="memo-toolbar">
+          <button class="tb-btn" onclick="memoExec('bold')"><b>B</b></button>
+          <button class="tb-btn" onclick="memoExec('italic')"><i>I</i></button>
+          <button class="tb-btn" onclick="memoExec('underline')"><u>U</u></button>
+          <button class="tb-btn" onclick="memoExec('strikeThrough')"><s>S</s></button>
+          <button class="tb-btn" onclick="memoExec('insertUnorderedList')"><i class="fa fa-list-ul"></i></button>
+          <input type="color" style="width:28px;height:28px;border:none;border-radius:50%;cursor:pointer;background:transparent;padding:0;" oninput="memoColor(this.value)" value="#a29bfe"/>
+          <button class="tb-btn" onclick="memoExec('removeFormat')"><i class="fa fa-eraser"></i></button>
         </div>
-        <div class="memo-editor" id="memoEditor" contenteditable="true" data-placeholder="メモを入力..."></div>
-        <button class="memo-save-btn" onclick="memoAdd()"><i class="fa fa-save"></i> 保存</button>
+        <div class="memo-editor" id="memoEditor" contenteditable="true" placeholder="ここにメモを入力..."></div>
+        <button class="nm-btn accent" style="width:100%;margin-top:10px;" onclick="memoSave()">💾 保存</button>
       </div>
       <div class="memo-list" id="memoList"></div>
     </div>
 
-    <!-- Memo Edit Modal -->
-    <div class="modal-overlay" id="memoEditModal">
-      <div class="modal-box">
-        <div class="modal-title">メモを編集</div>
-        <input type="text" class="nm-input" id="memoEditTitle" placeholder="タイトル" style="margin-bottom:10px;"/>
-        <div class="memo-modal-toolbar" id="memoModalToolbar">
-          <button class="mt-btn" onclick="memoModalExec('bold')"><i class="fa fa-bold"></i></button>
-          <button class="mt-btn" onclick="memoModalExec('italic')"><i class="fa fa-italic"></i></button>
-          <button class="mt-btn" onclick="memoModalExec('underline')"><i class="fa fa-underline"></i></button>
-          <button class="mt-btn" onclick="memoModalExec('strikeThrough')"><i class="fa fa-strikethrough"></i></button>
-          <div class="mt-sep"></div>
-          <button class="mt-color-btn" style="background:#e17055;" onclick="memoModalColor('#e17055',this)"></button>
-          <button class="mt-color-btn" style="background:#74b9ff;" onclick="memoModalColor('#74b9ff',this)"></button>
-          <button class="mt-color-btn" style="background:#55efc4;" onclick="memoModalColor('#55efc4',this)"></button>
-          <button class="mt-color-btn" style="background:#fdcb6e;" onclick="memoModalColor('#fdcb6e',this)"></button>
-          <button class="mt-color-btn" style="background:#a29bfe;" onclick="memoModalColor('#a29bfe',this)"></button>
-          <button class="mt-color-btn" style="background:var(--text-main);border-color:var(--text-muted);" onclick="memoModalColorReset(this)"></button>
-        </div>
-        <div class="memo-modal-editor" id="memoModalEditor" contenteditable="true" data-placeholder="メモを入力..."></div>
-        <div class="modal-btns">
-          <button class="nm-btn" onclick="document.getElementById('memoEditModal').classList.remove('open')">キャンセル</button>
-          <button class="nm-btn modal-save" onclick="memoSaveEdit()">保存</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- PAGE: CALENDAR -->
+    <!-- CALENDAR -->
     <div class="page" id="page-calendar">
       <div class="page-header">
         <button class="back-btn" onclick="showPage('page-home')"><i class="fa fa-arrow-left"></i></button>
         <div class="page-title">📅 カレンダー</div>
       </div>
       <div class="nm-card">
-        <div class="cal-nav">
-          <button class="nm-btn" onclick="calChangeMonth(-1)"><i class="fa fa-chevron-left"></i></button>
+        <div class="cal-header">
+          <button class="cal-nav-btn" onclick="calMove(-1)"><i class="fa fa-chevron-left"></i></button>
           <div class="cal-month" id="calMonth"></div>
-          <button class="nm-btn" onclick="calChangeMonth(1)"><i class="fa fa-chevron-right"></i></button>
+          <button class="cal-nav-btn" onclick="calMove(1)"><i class="fa fa-chevron-right"></i></button>
+        </div>
+        <div class="cal-dow">
+          <span style="color:#e17055">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span style="color:#74b9ff">土</span>
         </div>
         <div class="cal-grid" id="calGrid"></div>
       </div>
     </div>
 
-    <!-- Calendar Modal -->
-    <div class="modal-overlay" id="calModal">
-      <div class="modal-box">
-        <div class="modal-title" id="calModalTitle"></div>
-        <textarea class="modal-textarea" id="calModalText" placeholder="メモを入力..."></textarea>
-        <div class="modal-btns">
-          <button class="nm-btn" onclick="document.getElementById('calModal').classList.remove('open')">キャンセル</button>
-          <button class="nm-btn modal-save" onclick="calSaveMemo()">保存</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- PAGE: WEATHER (気象庁API・都道府県→細分区域 2段階選択) -->
+    <!-- WEATHER -->
     <div class="page" id="page-weather">
       <div class="page-header">
         <button class="back-btn" onclick="showPage('page-home')"><i class="fa fa-arrow-left"></i></button>
         <div class="page-title">🌤 天気</div>
       </div>
-
-      <div class="weather-api-status loading" id="weatherStatus">📡 気象庁データ読み込み中...</div>
-
-      <!-- 2段階選択 -->
+      <div class="weather-api-status ok" id="weatherStatus">📡 地域を選択してください</div>
       <div class="nm-card" style="margin-bottom:14px;padding:14px 16px;">
         <div style="font-size:.8rem;color:var(--text-sub);margin-bottom:8px;font-weight:600;">📍 地域を選択</div>
-        <div class="weather-select-row">
-          <select class="nm-input" id="weatherPref" style="flex:1;min-width:130px;padding:10px 12px;font-size:.88rem;" onchange="weatherOnPrefChange()">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select class="nm-input" id="weatherPref" style="flex:1;min-width:140px;" onchange="weatherLoadAreas()">
             <option value="">読み込み中...</option>
           </select>
-          <select class="nm-input" id="weatherArea" style="flex:1;min-width:110px;padding:10px 12px;font-size:.88rem;" onchange="weatherUpdate()">
+          <select class="nm-input" id="weatherAreaSel" style="flex:1;min-width:120px;" onchange="weatherUpdate()">
             <option value="">地域を選択</option>
           </select>
         </div>
       </div>
-
       <div class="nm-card weather-main">
         <span class="weather-main-icon" id="weatherIcon">🌤</span>
         <div class="weather-temp" id="weatherTemp">--°C</div>
@@ -507,553 +354,592 @@
           <span>最低 <span class="lo" id="weatherLo">--°</span></span>
         </div>
       </div>
-
       <div class="weather-stats">
-        <div class="weather-stat">
-          <i class="fa fa-umbrella" style="color:var(--accent-1)"></i>
-          <div class="val" id="weatherRain">--%</div>
-          <div class="lbl">降水確率</div>
-        </div>
-        <div class="weather-stat">
-          <i class="fa fa-wind" style="color:var(--c-green)"></i>
-          <div class="val" id="weatherWind" style="font-size:.75rem;line-height:1.3;">--</div>
-          <div class="lbl">風</div>
-        </div>
-        <div class="weather-stat">
-          <i class="fa fa-map-marker-alt" style="color:var(--accent-2)"></i>
-          <div class="val" id="weatherAreaDisp" style="font-size:.75rem;line-height:1.3;">--</div>
-          <div class="lbl">地域</div>
-        </div>
+        <div class="weather-stat"><i class="fa fa-umbrella" style="color:var(--accent-1)"></i><div class="val" id="weatherRain">--%</div><div class="lbl">降水確率</div></div>
+        <div class="weather-stat"><i class="fa fa-wind" style="color:var(--c-green)"></i><div class="val" id="weatherWind" style="font-size:.78rem;">--</div><div class="lbl">風</div></div>
+        <div class="weather-stat"><i class="fa fa-map-marker-alt" style="color:var(--accent-2)"></i><div class="val" id="weatherAreaName" style="font-size:.78rem;">--</div><div class="lbl">地域</div></div>
       </div>
-
       <div class="nm-card weather-weekly">
         <h3>📆 週間予報</h3>
-        <div class="weekly-grid" id="weeklyGrid">
-          <div style="text-align:center;padding:20px;color:var(--text-muted);font-size:.85rem;">地域を選択すると表示されます</div>
-        </div>
+        <div class="weekly-grid" id="weeklyGrid"><div style="padding:16px;color:var(--text-muted);font-size:.85rem;">地域を選択すると表示されます</div></div>
       </div>
     </div>
 
-  </div><!-- /pages -->
+  </div>
 
-  <!-- BOTTOM NAV -->
   <nav id="bottom-nav">
-    <button class="nav-item active" id="nav-home" onclick="showPage('page-home')"><i class="fa fa-home"></i><span>ホーム</span></button>
-    <button class="nav-item" id="nav-bgm" onclick="showPage('page-bgm')"><i class="fa fa-music"></i><span>BGM</span></button>
-    <button class="nav-item" id="nav-memo" onclick="showPage('page-memo')"><i class="fa fa-pen"></i><span>メモ</span></button>
-    <button class="nav-item" id="nav-calendar" onclick="showPage('page-calendar')"><i class="fa fa-calendar"></i><span>カレンダー</span></button>
-    <button class="nav-item" id="nav-weather" onclick="showPage('page-weather')"><i class="fa fa-cloud-sun"></i><span>天気</span></button>
+    <button class="nav-btn active" id="nav-home" onclick="showPage('page-home')"><i class="fa fa-home"></i><span>ホーム</span></button>
+    <button class="nav-btn" id="nav-bgm" onclick="showPage('page-bgm')"><i class="fa fa-music"></i><span>音楽</span></button>
+    <button class="nav-btn" id="nav-memo" onclick="showPage('page-memo')"><i class="fa fa-sticky-note"></i><span>メモ</span></button>
+    <button class="nav-btn" id="nav-calendar" onclick="showPage('page-calendar')"><i class="fa fa-calendar"></i><span>カレンダー</span></button>
+    <button class="nav-btn" id="nav-weather" onclick="showPage('page-weather')"><i class="fa fa-cloud-sun"></i><span>天気</span></button>
   </nav>
 </div>
 
-<!-- THEME MODAL -->
+<!-- Modals -->
+<div class="modal-overlay" id="calModal">
+  <div class="modal-box">
+    <div class="modal-title" id="calModalTitle">📅</div>
+    <textarea class="nm-input modal-input" id="calModalInput" rows="4" placeholder="予定を入力..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:4px;">
+      <button class="nm-btn accent" style="flex:1;" onclick="calSaveNote()">💾 保存</button>
+      <button class="nm-btn" style="flex:1;" onclick="closeModal('calModal')">キャンセル</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="memoEditModal">
+  <div class="modal-box">
+    <div class="modal-title">✏️ メモを編集</div>
+    <div class="memo-toolbar">
+      <button class="tb-btn" onclick="memoEditExec('bold')"><b>B</b></button>
+      <button class="tb-btn" onclick="memoEditExec('italic')"><i>I</i></button>
+      <button class="tb-btn" onclick="memoEditExec('underline')"><u>U</u></button>
+      <button class="tb-btn" onclick="memoEditExec('strikeThrough')"><s>S</s></button>
+      <input type="color" style="width:28px;height:28px;border:none;border-radius:50%;cursor:pointer;background:transparent;padding:0;" oninput="memoEditColor(this.value)" value="#a29bfe"/>
+    </div>
+    <div class="memo-editor" id="memoEditEditor" contenteditable="true" style="min-height:120px;"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button class="nm-btn accent" style="flex:1;" onclick="memoEditSave()">💾 保存</button>
+      <button class="nm-btn" style="flex:1;" onclick="closeModal('memoEditModal')">キャンセル</button>
+    </div>
+  </div>
+</div>
 <div class="modal-overlay" id="themeModal">
   <div class="modal-box">
     <div class="modal-title">🎨 テーマ設定</div>
     <div class="theme-section">
       <div class="theme-section-title">モード</div>
       <div class="toggle-row">
-        <label>ダークモード</label>
-        <label class="toggle-switch">
-          <input type="checkbox" id="darkModeToggle" onchange="toggleThemeFromCheckbox(this)"/>
-          <span class="toggle-slider"></span>
-        </label>
+        <label style="font-size:.9rem;font-weight:600;">ダークモード</label>
+        <label class="toggle-switch"><input type="checkbox" id="darkModeToggle" onchange="toggleThemeFromCheckbox(this)"/><span class="toggle-slider"></span></label>
       </div>
     </div>
     <div class="theme-section">
-      <div class="theme-section-title">プリセットテーマ</div>
+      <div class="theme-section-title">プリセット</div>
       <div class="preset-grid" id="presetGrid"></div>
     </div>
     <div class="theme-section">
       <div class="theme-section-title">カスタムカラー</div>
-      <div class="color-row">
-        <label>🎨 アクセント1</label>
-        <input type="color" class="color-picker" id="colorAccent1" value="#a29bfe" oninput="applyCustomColor()"/>
-      </div>
-      <div class="color-row">
-        <label>🎨 アクセント2</label>
-        <input type="color" class="color-picker" id="colorAccent2" value="#74b9ff" oninput="applyCustomColor()"/>
-      </div>
-      <div class="color-row">
-        <label>🖼 背景色</label>
-        <input type="color" class="color-picker" id="colorBg" value="#eef0f5" oninput="applyCustomColor()"/>
-      </div>
+      <div class="color-row"><label style="font-size:.88rem;">🎨 アクセント1</label><input type="color" class="color-picker" id="colorAccent1" value="#a29bfe" oninput="applyCustomColor()"/></div>
+      <div class="color-row"><label style="font-size:.88rem;">🎨 アクセント2</label><input type="color" class="color-picker" id="colorAccent2" value="#74b9ff" oninput="applyCustomColor()"/></div>
+      <div class="color-row"><label style="font-size:.88rem;">🖼 背景色</label><input type="color" class="color-picker" id="colorBg" value="#eef0f5" oninput="applyCustomColor()"/></div>
     </div>
-    <button class="nm-btn" style="width:100%;margin-top:4px;" onclick="document.getElementById('themeModal').classList.remove('open')">閉じる</button>
+    <button class="nm-btn accent" style="width:100%;" onclick="closeModal('themeModal')">閉じる</button>
   </div>
 </div>
-
 <div id="toast"></div>
 
 <script>
 /* ============================================================
-   PWA
-============================================================ */
+   PWA  ※ Service Worker は使わない（IndexedDB保護のため）
+   ============================================================ */
 (function(){
   const m={name:"My Home",short_name:"MyHome",start_url:"./",display:"standalone",
-    background_color:"#eef0f5",theme_color:"#eef0f5",
+    background_color:"#eef0f5",theme_color:"#a29bfe",
     icons:[{src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>",sizes:"192x192",type:"image/svg+xml"}]};
-  document.getElementById('manifestLink').href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/json'}));
-  if('serviceWorker' in navigator){
-    const sw=`const C='myhome-v4';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])));});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});`;
-    navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'}))).catch(()=>{});
-  }
+  document.getElementById('manifestLink').href=
+    URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/json'}));
+  // Service Worker は意図的に登録しない
+  // （Blob URL オリジンが毎回変わると IndexedDB が別DBになるため）
 })();
 
 /* ============================================================
    THEME
-============================================================ */
+   ============================================================ */
 const PRESETS=[
-  {name:'パープル',a1:'#a29bfe',a2:'#74b9ff',bg:'#eef0f5',emoji:'💜'},
-  {name:'ピンク',  a1:'#fd79a8',a2:'#e84393',bg:'#fdf0f5',emoji:'🩷'},
-  {name:'ブルー',  a1:'#0984e3',a2:'#00cec9',bg:'#f0f4f8',emoji:'💙'},
-  {name:'グリーン',a1:'#00b894',a2:'#55efc4',bg:'#f0f8f4',emoji:'💚'},
-  {name:'オレンジ',a1:'#e67e22',a2:'#f39c12',bg:'#fdf4ec',emoji:'🧡'},
-  {name:'ダーク',  a1:'#b8b0ff',a2:'#90caff',bg:'#1e2030',emoji:'🖤'},
+  {name:'💜 パープル',a1:'#a29bfe',a2:'#74b9ff',bg:'#eef0f5'},
+  {name:'🩷 ピンク',  a1:'#fd79a8',a2:'#e84393',bg:'#fdf0f5'},
+  {name:'💙 ブルー',  a1:'#0984e3',a2:'#00cec9',bg:'#f0f4f8'},
+  {name:'💚 グリーン',a1:'#00b894',a2:'#55efc4',bg:'#f0f8f4'},
+  {name:'🧡 オレンジ',a1:'#e67e22',a2:'#f39c12',bg:'#fdf4ec'},
+  {name:'🖤 ダーク',  a1:'#b8b0ff',a2:'#90caff',bg:'#1e2030'},
 ];
 let isDark=localStorage.getItem('theme')==='dark';
-let currentTheme=JSON.parse(localStorage.getItem('themeColors')||'null');
+let currentColors=JSON.parse(localStorage.getItem('themeColors')||'null');
+function hexToRgb(h){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return{r,g,b};}
+function lighten(h,a){const{r,g,b}=hexToRgb(h);return`rgb(${Math.min(255,r+a)},${Math.min(255,g+a)},${Math.min(255,b+a)})`;}
+function darken(h,a){const{r,g,b}=hexToRgb(h);return`rgb(${Math.max(0,r-a)},${Math.max(0,g-a)},${Math.max(0,b-a)})`;}
+function _applyColors(a1,a2,bg){
+  const r=document.documentElement;
+  r.style.setProperty('--accent-1',a1);r.style.setProperty('--accent-2',a2);
+  if(!isDark){r.style.setProperty('--bg',bg);r.style.setProperty('--bg2',darken(bg,8));r.style.setProperty('--bg3',darken(bg,14));r.style.setProperty('--shadow-dark',darken(bg,18));r.style.setProperty('--shadow-light',lighten(bg,10));}
+}
 function applyTheme(){
   document.documentElement.setAttribute('data-theme',isDark?'dark':'light');
   const btn=document.getElementById('themeBtn');if(btn)btn.textContent=isDark?'☀️':'🌙';
   const chk=document.getElementById('darkModeToggle');if(chk)chk.checked=isDark;
   document.querySelector('meta[name="theme-color"]').content=isDark?'#1e2030':'#eef0f5';
-  if(currentTheme)_applyColors(currentTheme.a1,currentTheme.a2,currentTheme.bg);
+  if(currentColors)_applyColors(currentColors.a1,currentColors.a2,currentColors.bg);
 }
-function _hexToRgb(h){return{r:parseInt(h.slice(1,3),16),g:parseInt(h.slice(3,5),16),b:parseInt(h.slice(5,7),16)};}
-function _rgbToHex(r,g,b){return'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');}
-function _darken(h,p){const{r,g,b}=_hexToRgb(h),f=1-p/100;return _rgbToHex(r*f,g*f,b*f);}
-function _lighten(h,p){const{r,g,b}=_hexToRgb(h),f=p/100;return _rgbToHex(r+(255-r)*f,g+(255-g)*f,b+(255-b)*f);}
-function _applyColors(a1,a2,bg){
-  const s=document.documentElement.style;
-  s.setProperty('--accent-1',a1);s.setProperty('--accent-2',a2);
-  if(!isDark){s.setProperty('--bg',bg);s.setProperty('--shadow-dark',_darken(bg,15));s.setProperty('--shadow-light',_lighten(bg,15));s.setProperty('--bg2',_darken(bg,5));s.setProperty('--bg3',_darken(bg,9));}
-}
-function toggleTheme(){isDark=!isDark;localStorage.setItem('theme',isDark?'dark':'light');applyTheme();}
+function toggleDark(){isDark=!isDark;localStorage.setItem('theme',isDark?'dark':'light');applyTheme();}
 function toggleThemeFromCheckbox(el){isDark=el.checked;localStorage.setItem('theme',isDark?'dark':'light');applyTheme();}
-function openThemeModal(){
-  renderPresets();
-  document.getElementById('darkModeToggle').checked=isDark;
-  if(currentTheme){document.getElementById('colorAccent1').value=currentTheme.a1;document.getElementById('colorAccent2').value=currentTheme.a2;document.getElementById('colorBg').value=currentTheme.bg||'#eef0f5';}
-  document.getElementById('themeModal').classList.add('open');
-}
-function renderPresets(){
-  document.getElementById('presetGrid').innerHTML=PRESETS.map((p,i)=>`
-    <div class="preset-item${currentTheme&&currentTheme.name===p.name?' selected':''}" onclick="applyPreset(${i})" style="background:${p.bg};">
-      <div class="preset-swatch" style="background:linear-gradient(135deg,${p.a1},${p.a2});"></div>
-      <div class="preset-name" style="color:#333;">${p.emoji} ${p.name}</div>
-    </div>`).join('');
+function applyCustomColor(){
+  const a1=document.getElementById('colorAccent1').value,a2=document.getElementById('colorAccent2').value,bg=document.getElementById('colorBg').value;
+  currentColors={a1,a2,bg};localStorage.setItem('themeColors',JSON.stringify(currentColors));_applyColors(a1,a2,bg);
 }
 function applyPreset(i){
-  const p=PRESETS[i];
-  if(p.name==='ダーク')isDark=true;
-  currentTheme={name:p.name,a1:p.a1,a2:p.a2,bg:p.bg};
-  localStorage.setItem('themeColors',JSON.stringify(currentTheme));
-  localStorage.setItem('theme',isDark?'dark':'light');
-  document.getElementById('colorAccent1').value=p.a1;
-  document.getElementById('colorAccent2').value=p.a2;
-  document.getElementById('colorBg').value=p.bg;
-  applyTheme();renderPresets();showToast(`「${p.name}」を適用 🎨`);
+  const p=PRESETS[i];isDark=p.bg==='#1e2030';localStorage.setItem('theme',isDark?'dark':'light');
+  currentColors={a1:p.a1,a2:p.a2,bg:p.bg};localStorage.setItem('themeColors',JSON.stringify(currentColors));
+  document.getElementById('colorAccent1').value=p.a1;document.getElementById('colorAccent2').value=p.a2;document.getElementById('colorBg').value=p.bg;
+  applyTheme();showToast(`${p.name} テーマを適用しました`);
 }
-function applyCustomColor(){
-  const a1=document.getElementById('colorAccent1').value;
-  const a2=document.getElementById('colorAccent2').value;
-  const bg=document.getElementById('colorBg').value;
-  currentTheme={name:'カスタム',a1,a2,bg};
-  localStorage.setItem('themeColors',JSON.stringify(currentTheme));
-  _applyColors(a1,a2,bg);renderPresets();
+function buildPresetGrid(){
+  document.getElementById('presetGrid').innerHTML=PRESETS.map((p,i)=>
+    `<button class="preset-btn" style="background:linear-gradient(135deg,${p.a1},${p.a2});color:#fff;" onclick="applyPreset(${i})">${p.name}</button>`).join('');
 }
-applyTheme();
+function openThemeModal(){
+  if(currentColors){document.getElementById('colorAccent1').value=currentColors.a1;document.getElementById('colorAccent2').value=currentColors.a2;document.getElementById('colorBg').value=currentColors.bg;}
+  openModal('themeModal');
+}
 
 /* ============================================================
-   SPLASH
-============================================================ */
-window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('splash').classList.add('hide'),1600);});
+   MODAL / TOAST / RIPPLE
+   ============================================================ */
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});});
+let _tt;
+function showToast(msg,dur=2200){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),dur);
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.nm-btn,.ctrl-btn,.nav-btn,.mini-card,.cal-nav-btn,.back-btn,.preset-btn');
+  if(!btn)return;
+  const rp=document.createElement('span');rp.className='ripple';
+  const rc=btn.getBoundingClientRect(),s=Math.max(rc.width,rc.height);
+  rp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-rc.left-s/2}px;top:${e.clientY-rc.top-s/2}px`;
+  btn.style.position='relative';btn.style.overflow='hidden';btn.appendChild(rp);setTimeout(()=>rp.remove(),600);
+});
 
 /* ============================================================
-   PAGE SWITCHING
-============================================================ */
+   PAGE NAV
+   ============================================================ */
 const PAGE_NAV={'page-home':'nav-home','page-bgm':'nav-bgm','page-memo':'nav-memo','page-calendar':'nav-calendar','page-weather':'nav-weather'};
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  const nav=document.getElementById(PAGE_NAV[id]);if(nav)nav.classList.add('active');
-  if(navigator.vibrate)navigator.vibrate(8);
+  const nb=PAGE_NAV[id];if(nb)document.getElementById(nb).classList.add('active');
   if(id==='page-calendar')calRender();
   if(id==='page-memo')memoRender();
-  if(id==='page-weather'&&!weatherInitDone)weatherInit();
+  if(id==='page-home')updateHome();
+  if(id==='page-bgm'){bgmClearSearch();bgmRenderTab();}
 }
 
 /* ============================================================
-   RIPPLE / CLOCK / PARTICLES / TOAST
-============================================================ */
-function addRipple(e,el){
-  const r=document.createElement('span');r.classList.add('ripple');
-  const rect=el.getBoundingClientRect(),size=Math.max(rect.width,rect.height);
-  r.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
-  el.appendChild(r);r.addEventListener('animationend',()=>r.remove());
-}
-function updateClock(){
-  const now=new Date(),pad=n=>String(n).padStart(2,'0');
-  document.getElementById('home-clock').textContent=`${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+   CLOCK / PARTICLES / SPLASH
+   ============================================================ */
+function tickClock(){
+  const n=new Date();
+  document.getElementById('clockTime').textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}:${String(n.getSeconds()).padStart(2,'0')}`;
   const days=['日','月','火','水','木','金','土'];
-  document.getElementById('home-date').textContent=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日（${days[now.getDay()]}）`;
+  document.getElementById('clockDate').textContent=`${n.getFullYear()}年${n.getMonth()+1}月${n.getDate()}日（${days[n.getDay()]}）`;
+  const mc=document.getElementById('homeCalToday');if(mc)mc.textContent=`${n.getMonth()+1}月${n.getDate()}日`;
 }
-updateClock();setInterval(updateClock,1000);
+setInterval(tickClock,1000);tickClock();
 (function(){
-  const canvas=document.getElementById('homeCanvas'),ctx=canvas.getContext('2d');let pts=[];
-  function init(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;pts=Array.from({length:30},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,a:Math.random()*.5+.2}));}
-  function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(162,155,254,${p.a})`;ctx.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>canvas.width)p.vx*=-1;if(p.y<0||p.y>canvas.height)p.vy*=-1;});requestAnimationFrame(draw);}
-  window.addEventListener('resize',init);init();draw();
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');let W,H,pts=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  window.addEventListener('resize',resize);resize();
+  for(let i=0;i<40;i++)pts.push({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*2+.5,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,a:Math.random()*.5+.1});
+  function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(162,155,254,${p.a})`;ctx.fill();});requestAnimationFrame(draw);}
+  draw();
 })();
-function showToast(msg,dur=2000){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
-function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('splash').classList.add('hide'),1900);});
+function updateHome(){
+  const memos=JSON.parse(localStorage.getItem('memos')||'[]');
+  const mc=document.getElementById('homeMemoCount');if(mc)mc.textContent=memos.length+'件';
+}
 
 /* ============================================================
    BGM PLAYER
-============================================================ */
-function bgmSwitchTab(name,btn){
-  document.querySelectorAll('.bgm-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.bgm-pane').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');document.getElementById('pane-'+name).classList.add('active');
+   核心修正：IndexedDB を固定オリジン（同じHTMLファイル）で開く
+   Service Worker なし → オリジン固定 → データ永続化
+   ============================================================ */
+let bgmDB=null;
+let bgmTracks=[];  // [{id, name, type, dataUrl}]  ← Base64 dataURL で保持
+let bgmFavs=JSON.parse(localStorage.getItem('bgmFavs')||'[]');
+let bgmPlaylist=JSON.parse(localStorage.getItem('bgmPlaylist')||'[]');
+let bgmCurrentIdx=-1,bgmShuffle=false,bgmRepeat=0,bgmCurrentTab='library',bgmSearchQuery='';
+const bgmAudio=new Audio();
+bgmAudio.volume=0.8;
+
+/* --- DB open: DB名を固定、バージョン管理 --- */
+function bgmOpenDB(){
+  return new Promise((res,rej)=>{
+    const req=indexedDB.open('MyHomeBGM_v1',1); // 固定名で永続化
+    req.onupgradeneeded=e=>{
+      const db=e.target.result;
+      if(!db.objectStoreNames.contains('tracks')){
+        db.createObjectStore('tracks',{keyPath:'id',autoIncrement:true});
+      }
+    };
+    req.onsuccess=e=>{bgmDB=e.target.result;res();};
+    req.onerror=e=>{rej(e);};
+  });
 }
-class BGMPlayer{
-  constructor(){
-    this.DB_NAME='bgmLib3';this.STORE_NAME='tracks';
-    this.db=null;this.tracks=[];this.queue=[];this.queuePos=-1;
-    this.currentTrackId=null;this.isPlaying=false;this.isShuffle=false;this.repeatMode=0;
-    this.favorites=new Set(JSON.parse(localStorage.getItem('bgmFavs')||'[]'));
-    this.playlists=JSON.parse(localStorage.getItem('bgmPlaylists')||'[]');
-    this.audio=new Audio();this.audio.volume=.8;
-    this._atpTrackId=null;this._atpSelectedPl=null;
-    this._bindAudio();this.initDB();
-  }
-  initDB(){const req=indexedDB.open(this.DB_NAME,1);req.onupgradeneeded=e=>e.target.result.createObjectStore(this.STORE_NAME,{keyPath:'id',autoIncrement:true});req.onsuccess=e=>{this.db=e.target.result;this.loadAll();};req.onerror=()=>showToast('DB初期化失敗');}
-  loadAll(){this.db.transaction(this.STORE_NAME,'readonly').objectStore(this.STORE_NAME).getAll().onsuccess=e=>{this.tracks=e.target.result.map(t=>({id:t.id,name:t.name,duration:t.duration,url:URL.createObjectURL(new Blob([t.buffer],{type:t.mimeType}))}));this._buildQueue();this.renderAll();};}
-  async importFiles(files){for(const f of Array.from(files))await this._processFile(f);this._buildQueue();this.renderAll();showToast(`${files.length}曲追加 🎵`);}
-  _processFile(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=async ev=>{const buf=ev.target.result,mime=file.type||'audio/mpeg',name=file.name.replace(/\.[^/.]+$/,'');const url=URL.createObjectURL(new Blob([buf],{type:mime}));const dur=await this._getDur(url);const id=await this._saveDB({buffer:buf,mimeType:mime,name,duration:dur});this.tracks.push({id,name,duration:dur,url});res();};r.onerror=rej;r.readAsArrayBuffer(file);});}
-  _getDur(url){return new Promise(res=>{const a=new Audio();a.src=url;a.onloadedmetadata=()=>res(a.duration||0);a.onerror=()=>res(0);setTimeout(()=>res(0),3000);});}
-  _saveDB(data){return new Promise((res,rej)=>{const tx=this.db.transaction(this.STORE_NAME,'readwrite');const req=tx.objectStore(this.STORE_NAME).add(data);req.onsuccess=e=>res(e.target.result);req.onerror=rej;});}
-  _buildQueue(idxs){this.queue=idxs||this.tracks.map((_,i)=>i);if(this.isShuffle)this._shuffleQueue();this.queuePos=-1;}
-  _shuffleQueue(){for(let i=this.queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[this.queue[i],this.queue[j]]=[this.queue[j],this.queue[i]];}}
-  playTrack(i){const qi=this.queue.indexOf(i);if(qi>=0)this.queuePos=qi;else{this.queue.unshift(i);this.queuePos=0;}this._startTrack(i);}
-  _startTrack(i){const t=this.tracks[i];if(!t)return;this.currentTrackId=t.id;this.audio.src=t.url;this.audio.play().catch(()=>{});this.isPlaying=true;this._updateUI();}
-  togglePlay(){if(!this.tracks.length){showToast('曲を追加してください');return;}if(this.currentTrackId===null){this.playTrack(0);return;}if(this.isPlaying){this.audio.pause();this.isPlaying=false;}else{this.audio.play().catch(()=>{});this.isPlaying=true;}this._updateUI();}
-  next(){if(!this.queue.length)return;if(this.repeatMode===2){this.audio.currentTime=0;this.audio.play().catch(()=>{});return;}this.queuePos=(this.queuePos+1)%this.queue.length;this._startTrack(this.queue[this.queuePos]);}
-  prev(){if(!this.queue.length)return;this.queuePos=(this.queuePos-1+this.queue.length)%this.queue.length;this._startTrack(this.queue[this.queuePos]);}
-  seek(v){this.audio.currentTime=(this.audio.duration||0)*(v/100);}
-  setVolume(v){this.audio.volume=v/100;}
-  toggleShuffle(){this.isShuffle=!this.isShuffle;if(this.isShuffle)this._shuffleQueue();else{const c=this.currentTrackId;this._buildQueue();const ci=this.tracks.findIndex(t=>t.id===c);if(ci>=0)this.queuePos=this.queue.indexOf(ci);}document.getElementById('bgmShuffleBtn').classList.toggle('active',this.isShuffle);showToast(this.isShuffle?'シャッフルON 🔀':'シャッフルOFF');}
-  toggleRepeat(){this.repeatMode=(this.repeatMode+1)%3;const btn=document.getElementById('bgmRepeatBtn');btn.classList.toggle('active',this.repeatMode>0);btn.innerHTML=this.repeatMode===2?'<i class="fa fa-redo"></i><sup style="font-size:.6rem">1</sup>':'<i class="fa fa-redo"></i>';showToast(['リピートなし','全曲リピート 🔁','1曲リピート 🔂'][this.repeatMode]);}
-  toggleFavorite(id){if(this.favorites.has(id))this.favorites.delete(id);else this.favorites.add(id);localStorage.setItem('bgmFavs',JSON.stringify([...this.favorites]));this.renderAll();showToast(this.favorites.has(id)?'お気に入り追加 ❤️':'お気に入り解除');}
-  playFavorites(){const fi=this.tracks.map((t,i)=>({t,i})).filter(({t})=>this.favorites.has(t.id)).map(({i})=>i);if(!fi.length){showToast('お気に入りがありません');return;}this.queue=[...fi];if(this.isShuffle)this._shuffleQueue();this.queuePos=0;this._startTrack(this.queue[0]);showToast('お気に入りを再生 ❤️');}
-  createPlaylist(){const name=document.getElementById('plNameInput').value.trim();if(!name){showToast('名前を入力してください');return;}this.playlists.push({id:Date.now(),name,trackIds:[]});this._savePL();document.getElementById('plNameInput').value='';this.renderPlaylists();showToast(`「${name}」を作成 🎧`);}
-  deletePlaylist(id){this.playlists=this.playlists.filter(p=>p.id!==id);this._savePL();this.renderPlaylists();showToast('削除しました');}
-  playPlaylist(id){const pl=this.playlists.find(p=>p.id===id);if(!pl)return;const idxs=pl.trackIds.map(tid=>this.tracks.findIndex(t=>t.id===tid)).filter(i=>i>=0);if(!idxs.length){showToast('曲が入っていません');return;}this.queue=[...idxs];if(this.isShuffle)this._shuffleQueue();this.queuePos=0;this._startTrack(this.queue[0]);showToast(`「${pl.name}」を再生 🎧`);}
-  removeFromPlaylist(plId,trackId){const pl=this.playlists.find(p=>p.id===plId);if(!pl)return;pl.trackIds=pl.trackIds.filter(id=>id!==trackId);this._savePL();this.renderPlaylists();}
-  openAtpModal(trackId){
-    this._atpTrackId=trackId;this._atpSelectedPl=null;
-    const t=this.tracks.find(t=>t.id===trackId);
-    document.getElementById('atpTitle').textContent=`「${t?t.name:''}」を追加:`;
-    const list=document.getElementById('atpList');
-    if(!this.playlists.length){list.innerHTML='<div style="text-align:center;padding:20px;color:var(--text-muted);">プレイリストを先に作成してください</div>';}
-    else{list.innerHTML=this.playlists.map(pl=>`<div class="atp-item" id="atp-${pl.id}" onclick="bgmPlayer._selectAtp(${pl.id})"><span class="atp-check" id="atpck-${pl.id}"></span><span class="atp-name">🎧 ${escHtml(pl.name)} (${pl.trackIds.length}曲)</span></div>`).join('');}
-    document.getElementById('atpModal').classList.add('open');
-  }
-  _selectAtp(id){this._atpSelectedPl=id;document.querySelectorAll('.atp-item').forEach(e=>e.classList.remove('selected'));document.querySelectorAll('.atp-check').forEach(e=>e.textContent='');const el=document.getElementById('atp-'+id);if(el){el.classList.add('selected');document.getElementById('atpck-'+id).innerHTML='<i class="fa fa-check"></i>';}}
-  confirmAddToPlaylist(){if(!this._atpSelectedPl){showToast('プレイリストを選んでください');return;}const pl=this.playlists.find(p=>p.id===this._atpSelectedPl);if(!pl)return;if(pl.trackIds.includes(this._atpTrackId)){showToast('既に追加済みです');document.getElementById('atpModal').classList.remove('open');return;}pl.trackIds.push(this._atpTrackId);this._savePL();this.renderPlaylists();document.getElementById('atpModal').classList.remove('open');showToast('プレイリストに追加 ✅');}
-  _savePL(){localStorage.setItem('bgmPlaylists',JSON.stringify(this.playlists));}
-  async deleteTrack(id){this.db.transaction(this.STORE_NAME,'readwrite').objectStore(this.STORE_NAME).delete(id);this.favorites.delete(id);localStorage.setItem('bgmFavs',JSON.stringify([...this.favorites]));this.playlists.forEach(pl=>{pl.trackIds=pl.trackIds.filter(tid=>tid!==id);});this._savePL();const idx=this.tracks.findIndex(t=>t.id===id);if(this.currentTrackId===id){this.audio.pause();this.isPlaying=false;this.currentTrackId=null;this._updateUI();}if(idx>=0)this.tracks.splice(idx,1);this._buildQueue();this.renderAll();showToast('削除しました');}
-  renderAll(){this.renderLibrary();this.renderFavorites();this.renderPlaylists();}
-  renderLibrary(){const el=document.getElementById('bgmLibraryEl');if(!this.tracks.length){el.innerHTML='<div class="bgm-empty"><i class="fa fa-music"></i>ファイルを追加してください</div>';return;}el.innerHTML=this.tracks.map((t,i)=>this._itemHTML(t,i)).join('');}
-  renderFavorites(){const el=document.getElementById('bgmFavoritesEl');const favs=this.tracks.filter(t=>this.favorites.has(t.id));if(!favs.length){el.innerHTML='<div class="bgm-empty"><i class="fa fa-heart"></i>お気に入りがありません<br><span style="font-size:.75rem;display:block;margin-top:6px;">ライブラリの ♡ から追加</span></div>';return;}el.innerHTML=`<div style="margin-bottom:10px;"><button class="nm-btn" style="width:100%;background:linear-gradient(135deg,var(--c-pink),var(--accent-1));color:#fff;" onclick="bgmPlayer.playFavorites()"><i class="fa fa-play"></i> お気に入りを再生</button></div>`+favs.map(t=>this._itemHTML(t,this.tracks.indexOf(t))).join('');}
-  renderPlaylists(){const el=document.getElementById('bgmPlaylistsEl');if(!this.playlists.length){el.innerHTML='<div class="bgm-empty"><i class="fa fa-list"></i>プレイリストがありません</div>';return;}el.innerHTML=this.playlists.map(pl=>{const tracks=pl.trackIds.map(tid=>this.tracks.find(t=>t.id===tid)).filter(Boolean);return`<div class="pl-card"><div class="pl-card-header"><div class="pl-card-name">🎧 ${escHtml(pl.name)}</div><div class="pl-card-count">${tracks.length}曲</div><div class="pl-card-actions"><button class="pl-card-btn play-btn" onclick="bgmPlayer.playPlaylist(${pl.id})"><i class="fa fa-play"></i></button><button class="pl-card-btn del" onclick="bgmPlayer.deletePlaylist(${pl.id})"><i class="fa fa-trash"></i></button></div></div><div class="pl-track-list">${tracks.length?tracks.map(t=>`<div class="pl-track-item"><span>🎵</span><span class="ti-name">${escHtml(t.name)}</span><button class="ti-rm" onclick="bgmPlayer.removeFromPlaylist(${pl.id},${t.id})"><i class="fa fa-times"></i></button></div>`).join(''):'<div style="padding:8px;color:var(--text-muted);font-size:.82rem;text-align:center;">曲を追加してください</div>'}</div></div>`;}).join('');}
-  _itemHTML(t,i){const isActive=t.id===this.currentTrackId,isFav=this.favorites.has(t.id);return`<div class="bgm-pl-item${isActive?' active':''}" onclick="bgmPlayer.playTrack(${i})"><span class="pl-emoji">🎵</span><div class="pl-info"><div class="pl-name">${escHtml(t.name)}</div><div class="pl-dur">${this._fmt(t.duration)}</div></div><div class="pl-actions"><button class="pl-icon-btn fav${isFav?' on':''}" onclick="event.stopPropagation();bgmPlayer.toggleFavorite(${t.id})"><i class="fa${isFav?'':'-regular'} fa-heart"></i></button><button class="pl-icon-btn" onclick="event.stopPropagation();bgmPlayer.openAtpModal(${t.id})"><i class="fa fa-plus-circle"></i></button><button class="pl-icon-btn del" onclick="event.stopPropagation();bgmPlayer.deleteTrack(${t.id})"><i class="fa fa-trash"></i></button></div></div>`;}
-  _bindAudio(){
-    this.audio.addEventListener('timeupdate',()=>{if(!this.audio.duration)return;document.getElementById('bgmSeek').value=this.audio.currentTime/this.audio.duration*100;document.getElementById('bgmCurrent').textContent=this._fmt(this.audio.currentTime);});
-    this.audio.addEventListener('loadedmetadata',()=>{document.getElementById('bgmDuration').textContent=this._fmt(this.audio.duration);});
-    this.audio.addEventListener('ended',()=>{if(this.repeatMode===2){this.audio.currentTime=0;this.audio.play().catch(()=>{});return;}if(this.repeatMode===1||this.queuePos<this.queue.length-1)this.next();else{this.isPlaying=false;this._updateUI();}});
-  }
-  _updateUI(){document.getElementById('bgmPlayBtn').innerHTML=`<i class="fa fa-${this.isPlaying?'pause':'play'}"></i>`;document.getElementById('bgmAlbum').classList.toggle('spin',this.isPlaying);const t=this.tracks.find(t=>t.id===this.currentTrackId);if(t){document.getElementById('bgmTrackName').textContent=t.name;document.getElementById('bgmTrackGenre').textContent=this._fmt(t.duration);}this.renderAll();}
-  _fmt(s){if(!s||isNaN(s))return'0:00';return`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
+
+/* --- 全曲ロード --- */
+async function bgmLoadTracks(){
+  if(!bgmDB)await bgmOpenDB();
+  return new Promise((res,rej)=>{
+    const tx=bgmDB.transaction('tracks','readonly');
+    const req=tx.objectStore('tracks').getAll();
+    req.onsuccess=e=>{bgmTracks=e.target.result;res();};
+    req.onerror=rej;
+  });
 }
-const bgmPlayer=new BGMPlayer();
+
+/* --- ファイルをArrayBuffer→Base64 DataURLに変換して保存 --- */
+function bgmImport(){document.getElementById('bgmFileInput').click();}
+
+async function bgmHandleFiles(e){
+  const files=Array.from(e.target.files);
+  if(!files.length)return;
+  if(!bgmDB)await bgmOpenDB();
+
+  // 進捗バー表示
+  const prog=document.getElementById('saveProgress');
+  prog.classList.add('show');
+  showToast(`0/${files.length} 曲を保存中...`,60000);
+
+  let saved=0;
+  for(const f of files){
+    try{
+      // ArrayBuffer → Base64 DataURL（これがポイント：Blobは消えるがDataURLは残る）
+      const dataUrl=await fileToDataUrl(f);
+      await new Promise((res,rej)=>{
+        const tx=bgmDB.transaction('tracks','readwrite');
+        tx.objectStore('tracks').add({
+          name:f.name.replace(/\.[^.]+$/,''),
+          type:f.type||'audio/mpeg',
+          dataUrl:dataUrl,  // ← Base64で保存
+          size:f.size
+        });
+        tx.oncomplete=res;
+        tx.onerror=rej;
+      });
+      saved++;
+      showToast(`${saved}/${files.length} 曲を保存中...`,60000);
+    }catch(err){
+      console.error('保存失敗:',f.name,err);
+    }
+  }
+
+  prog.classList.remove('show');
+  await bgmLoadTracks();
+  bgmRenderTab();
+  showToast(`✅ ${saved}曲を保存しました（再起動後も保持）`,3000);
+  e.target.value='';
+}
+
+/* ファイル → DataURL 変換 */
+function fileToDataUrl(file){
+  return new Promise((res,rej)=>{
+    const reader=new FileReader();
+    reader.onload=e=>res(e.target.result);
+    reader.onerror=rej;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* --- DataURLから再生URL生成（毎回同じDataURLなので永続） --- */
+function bgmGetAudioUrl(track){
+  // DataURLをそのまま使うか、BlobURLに変換
+  if(track.dataUrl)return track.dataUrl;
+  return '';
+}
+
+/* --- アートワーク生成 --- */
+function bgmMakeArtwork(track){
+  const palettes=[['#a29bfe','#74b9ff'],['#fd79a8','#e84393'],['#00b894','#55efc4'],['#fd9644','#fdcb6e'],['#0984e3','#00cec9'],['#e17055','#fdcb6e']];
+  const [c1,c2]=palettes[(track.id||0)%palettes.length];
+  const initials=(track.name||'?').slice(0,2).toUpperCase();
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+    <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
+    </linearGradient></defs>
+    <rect width="512" height="512" rx="80" fill="url(#g)"/>
+    <text x="256" y="290" font-size="180" text-anchor="middle" dominant-baseline="middle"
+      fill="white" font-family="Arial,sans-serif" font-weight="bold" opacity="0.95">${escHtml(initials)}</text>
+    <text x="256" y="430" font-size="60" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Arial,sans-serif">♪</text>
+  </svg>`;
+  return 'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg)));
+}
+
+/* --- Media Session --- */
+function bgmSetMediaSession(track){
+  if(!('mediaSession' in navigator))return;
+  navigator.mediaSession.metadata=new MediaMetadata({
+    title:track.name,artist:'🎵 My Home Music',album:'My Home Player',
+    artwork:[{src:bgmMakeArtwork(track),sizes:'512x512',type:'image/svg+xml'}]
+  });
+  navigator.mediaSession.setActionHandler('play',()=>{bgmAudio.play();bgmUIPlaying(true);navigator.mediaSession.playbackState='playing';});
+  navigator.mediaSession.setActionHandler('pause',()=>{bgmAudio.pause();bgmUIPlaying(false);navigator.mediaSession.playbackState='paused';});
+  navigator.mediaSession.setActionHandler('previoustrack',bgmPrev);
+  navigator.mediaSession.setActionHandler('nexttrack',bgmNext);
+  navigator.mediaSession.setActionHandler('seekto',d=>{if(d.seekTime!=null)bgmAudio.currentTime=d.seekTime;});
+  navigator.mediaSession.playbackState='playing';
+}
+
+/* --- UI --- */
+function bgmUIPlaying(playing){
+  document.getElementById('btnPlay').innerHTML=playing?'<i class="fa fa-pause"></i>':'<i class="fa fa-play"></i>';
+  document.getElementById('playerCover').classList.toggle('playing',playing);
+}
+
+/* --- 再生 --- */
+function bgmPlay(idx){
+  if(idx<0||idx>=bgmTracks.length)return;
+  bgmCurrentIdx=idx;
+  const t=bgmTracks[idx];
+  const url=bgmGetAudioUrl(t);
+  if(!url){showToast('再生データが見つかりません');return;}
+  bgmAudio.src=url;
+  bgmAudio.play().catch(err=>{showToast('再生エラー: '+err.message);});
+  bgmSetMediaSession(t);
+  const artUrl=bgmMakeArtwork(t);
+  const cover=document.getElementById('playerCover');
+  cover.innerHTML=`<img src="${artUrl}" alt="cover"/>`;
+  cover.classList.add('playing');
+  document.getElementById('playerTitle').textContent=t.name;
+  document.getElementById('playerArtist').textContent='🎵 My Home Music';
+  document.getElementById('btnPlay').innerHTML='<i class="fa fa-pause"></i>';
+  document.getElementById('homeNowPlaying').textContent=t.name.length>12?t.name.slice(0,12)+'…':t.name;
+  bgmRenderTab();
+}
+
+function bgmTogglePlay(){
+  if(!bgmTracks.length){showToast('曲を追加してください');return;}
+  if(bgmCurrentIdx<0)bgmPlay(0);
+  else if(bgmAudio.paused){bgmAudio.play().catch(()=>{});bgmUIPlaying(true);}
+  else{bgmAudio.pause();bgmUIPlaying(false);}
+}
+function bgmPrev(){if(!bgmTracks.length)return;let i=bgmCurrentIdx-1;if(i<0)i=bgmTracks.length-1;bgmPlay(i);}
+function bgmNext(){
+  if(!bgmTracks.length)return;
+  const i=bgmShuffle?Math.floor(Math.random()*bgmTracks.length):(bgmCurrentIdx+1)%bgmTracks.length;
+  bgmPlay(i);
+}
+function bgmToggleShuffle(){bgmShuffle=!bgmShuffle;document.getElementById('btnShuffle').classList.toggle('active',bgmShuffle);showToast(bgmShuffle?'シャッフルON🔀':'シャッフルOFF');}
+function bgmToggleRepeat(){
+  bgmRepeat=(bgmRepeat+1)%3;
+  const btn=document.getElementById('btnRepeat');
+  const labels=['リピートOFF','全曲リピート🔁','1曲リピート🔂'];
+  btn.classList.toggle('active',bgmRepeat>0);
+  btn.innerHTML=bgmRepeat===2?'<i class="fa fa-redo" style="font-size:.7rem"></i><span style="font-size:.55rem;position:absolute;bottom:8px;right:8px;font-weight:700;">1</span>':'<i class="fa fa-redo"></i>';
+  showToast(labels[bgmRepeat]);
+}
+bgmAudio.addEventListener('ended',()=>{
+  if(bgmRepeat===2){bgmAudio.currentTime=0;bgmAudio.play();}
+  else if(bgmRepeat===1||bgmShuffle)bgmNext();
+  else if(bgmCurrentIdx<bgmTracks.length-1)bgmPlay(bgmCurrentIdx+1);
+  else bgmUIPlaying(false);
+});
+bgmAudio.addEventListener('timeupdate',()=>{
+  if(!bgmAudio.duration)return;
+  const p=(bgmAudio.currentTime/bgmAudio.duration)*100;
+  document.getElementById('progressFill').style.width=p+'%';
+  document.getElementById('timeNow').textContent=fmtTime(bgmAudio.currentTime);
+  document.getElementById('timeTot').textContent=fmtTime(bgmAudio.duration);
+});
+function fmtTime(s){return`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
+function bgmSeek(e){
+  if(!bgmAudio.duration)return;
+  const rc=document.getElementById('progressBar').getBoundingClientRect();
+  bgmAudio.currentTime=((e.clientX-rc.left)/rc.width)*bgmAudio.duration;
+}
+function bgmSetVolume(v){bgmAudio.volume=parseFloat(v);}
+
+/* --- Fav / Playlist --- */
+function bgmToggleFav(id,e){
+  if(e)e.stopPropagation();
+  bgmFavs=bgmFavs.includes(id)?bgmFavs.filter(x=>x!==id):[...bgmFavs,id];
+  localStorage.setItem('bgmFavs',JSON.stringify(bgmFavs));
+  bgmRenderTab();
+  showToast(bgmFavs.includes(id)?'お気に入りに追加❤️':'お気に入りから削除');
+}
+function bgmAddToPlaylist(id,e){
+  if(e)e.stopPropagation();
+  if(!bgmPlaylist.includes(id)){bgmPlaylist.push(id);localStorage.setItem('bgmPlaylist',JSON.stringify(bgmPlaylist));showToast('プレイリストに追加📋');}
+  else showToast('既に追加済みです');bgmRenderTab();
+}
+function bgmRemoveFromPlaylist(id,e){
+  if(e)e.stopPropagation();
+  bgmPlaylist=bgmPlaylist.filter(x=>x!==id);localStorage.setItem('bgmPlaylist',JSON.stringify(bgmPlaylist));bgmRenderTab();showToast('プレイリストから削除しました');
+}
+function bgmDeleteTrack(id,e){
+  if(e)e.stopPropagation();
+  if(!confirm('この曲を削除しますか？'))return;
+  const tx=bgmDB.transaction('tracks','readwrite');
+  tx.objectStore('tracks').delete(id);
+  tx.oncomplete=async()=>{
+    await bgmLoadTracks();
+    bgmFavs=bgmFavs.filter(x=>x!==id);bgmPlaylist=bgmPlaylist.filter(x=>x!==id);
+    localStorage.setItem('bgmFavs',JSON.stringify(bgmFavs));localStorage.setItem('bgmPlaylist',JSON.stringify(bgmPlaylist));
+    bgmRenderTab();showToast('削除しました🗑');
+  };
+}
+
+/* --- Tab / Search --- */
+function bgmSwitchTab(t){bgmCurrentTab=t;['library','fav','playlist'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('active',x===t));bgmClearSearch();bgmRenderTab();}
+function bgmOnSearch(){bgmSearchQuery=document.getElementById('bgmSearchInput').value.trim();document.getElementById('bgmSearchClear').style.display=bgmSearchQuery?'block':'none';bgmRenderTab();}
+function bgmClearSearch(){bgmSearchQuery='';document.getElementById('bgmSearchInput').value='';document.getElementById('bgmSearchClear').style.display='none';document.getElementById('bgmSearchCount').textContent='';bgmRenderTab();}
+function bgmHighlight(text,q){
+  if(!q)return escHtml(text);
+  return escHtml(text).replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),'<mark>$1</mark>');
+}
+
+/* --- Render --- */
+function bgmRenderTab(){
+  const el=document.getElementById('bgmTabContent');
+  let src=bgmTracks;
+  if(bgmCurrentTab==='fav')src=bgmTracks.filter(t=>bgmFavs.includes(t.id));
+  else if(bgmCurrentTab==='playlist')src=bgmTracks.filter(t=>bgmPlaylist.includes(t.id));
+  let filtered=src;
+  if(bgmSearchQuery){const q=bgmSearchQuery.toLowerCase();filtered=src.filter(t=>t.name.toLowerCase().includes(q));}
+  const countEl=document.getElementById('bgmSearchCount');
+  countEl.textContent=bgmSearchQuery?`「${bgmSearchQuery}」の検索結果：${filtered.length}件`:src.length?`${src.length}曲`:'';
+  if(!filtered.length){
+    const msgs={library:'曲がありません。右上の＋から追加してください',fav:'お気に入りがありません',playlist:'プレイリストが空です'};
+    el.innerHTML=`<div class="empty-state"><div class="es-icon">${bgmSearchQuery?'🔍':'🎵'}</div><div class="es-msg">${bgmSearchQuery?`「${bgmSearchQuery}」に一致する曲はありません`:msgs[bgmCurrentTab]}</div></div>`;
+    return;
+  }
+  el.innerHTML=`<div class="track-list">${filtered.map(t=>{
+    const globalIdx=bgmTracks.indexOf(t);
+    const isActive=globalIdx===bgmCurrentIdx;
+    const artUrl=bgmMakeArtwork(t);
+    return `<div class="track-item ${isActive?'active-track':''}" onclick="bgmPlay(${globalIdx})">
+      <div class="track-thumb"><img src="${artUrl}" alt=""/></div>
+      <div class="track-info">
+        <div class="track-name">${bgmHighlight(t.name,bgmSearchQuery)}</div>
+        <div class="track-dur">${isActive&&bgmAudio.duration?fmtTime(bgmAudio.duration):'--:--'}</div>
+      </div>
+      <div class="track-actions">
+        <button class="track-fav ${bgmFavs.includes(t.id)?'on':''}" onclick="bgmToggleFav(${t.id},event)">♥</button>
+        ${bgmCurrentTab==='playlist'
+          ?`<button class="track-fav" onclick="bgmRemoveFromPlaylist(${t.id},event)" style="font-size:.8rem;">✕</button>`
+          :`<button class="track-fav" onclick="bgmAddToPlaylist(${t.id},event)" style="font-size:.8rem;">＋</button>`}
+        <button class="track-fav" onclick="bgmDeleteTrack(${t.id},event)" style="color:var(--c-red);">🗑</button>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+/* DB初期化してトラック読み込み */
+bgmOpenDB().then(()=>bgmLoadTracks()).then(()=>{
+  bgmRenderTab();
+  if(bgmTracks.length>0)showToast(`🎵 ${bgmTracks.length}曲が保存されています`,2000);
+});
 
 /* ============================================================
    MEMO
-============================================================ */
-let memos=JSON.parse(localStorage.getItem('memosV2')||'[]');
-let memoEditingId=null;
+   ============================================================ */
+let memos=JSON.parse(localStorage.getItem('memos')||'[]'),memoEditId=null;
 function memoExec(cmd){document.getElementById('memoEditor').focus();document.execCommand(cmd,false,null);}
-function memoColor(c,btn){document.getElementById('memoEditor').focus();document.execCommand('foreColor',false,c);document.querySelectorAll('#memoToolbar .mt-color-btn').forEach(b=>b.classList.remove('active-color'));btn.classList.add('active-color');}
-function memoColorReset(btn){document.getElementById('memoEditor').focus();document.execCommand('removeFormat',false,null);document.querySelectorAll('#memoToolbar .mt-color-btn').forEach(b=>b.classList.remove('active-color'));btn.classList.add('active-color');}
-function memoModalExec(cmd){document.getElementById('memoModalEditor').focus();document.execCommand(cmd,false,null);}
-function memoModalColor(c,btn){document.getElementById('memoModalEditor').focus();document.execCommand('foreColor',false,c);document.querySelectorAll('#memoModalToolbar .mt-color-btn').forEach(b=>b.classList.remove('active-color'));btn.classList.add('active-color');}
-function memoModalColorReset(btn){document.getElementById('memoModalEditor').focus();document.execCommand('removeFormat',false,null);document.querySelectorAll('#memoModalToolbar .mt-color-btn').forEach(b=>b.classList.remove('active-color'));}
-function memoAdd(){
-  const title=document.getElementById('memoTitle').value.trim();
-  const bodyHtml=document.getElementById('memoEditor').innerHTML.trim();
-  const bodyText=document.getElementById('memoEditor').innerText.trim();
-  if(!title&&!bodyText){showToast('タイトルか本文を入力してください');return;}
-  memos.unshift({id:Date.now(),title:title||'無題',bodyHtml,date:new Date().toLocaleString('ja-JP')});
-  localStorage.setItem('memosV2',JSON.stringify(memos));
-  document.getElementById('memoTitle').value='';document.getElementById('memoEditor').innerHTML='';
-  memoRender();showToast('保存しました ✅');
+function memoColor(c){document.getElementById('memoEditor').focus();document.execCommand('foreColor',false,c);}
+function memoEditExec(cmd){document.getElementById('memoEditEditor').focus();document.execCommand(cmd,false,null);}
+function memoEditColor(c){document.getElementById('memoEditEditor').focus();document.execCommand('foreColor',false,c);}
+function memoSave(){
+  const ed=document.getElementById('memoEditor'),html=ed.innerHTML.trim();
+  if(!html||html==='<br>'){showToast('内容を入力してください');return;}
+  memos.unshift({id:Date.now(),html,date:new Date().toLocaleString('ja-JP')});
+  localStorage.setItem('memos',JSON.stringify(memos));ed.innerHTML='';memoRender();updateHome();showToast('メモを保存しました💾');
 }
-function memoDelete(id){memos=memos.filter(m=>m.id!==id);localStorage.setItem('memosV2',JSON.stringify(memos));memoRender();showToast('削除しました');}
-function memoEdit(id){const m=memos.find(m=>m.id===id);if(!m)return;memoEditingId=id;document.getElementById('memoEditTitle').value=m.title;document.getElementById('memoModalEditor').innerHTML=m.bodyHtml||'';document.getElementById('memoEditModal').classList.add('open');}
-function memoSaveEdit(){const m=memos.find(m=>m.id===memoEditingId);if(!m)return;m.title=document.getElementById('memoEditTitle').value.trim()||'無題';m.bodyHtml=document.getElementById('memoModalEditor').innerHTML.trim();m.date=new Date().toLocaleString('ja-JP');localStorage.setItem('memosV2',JSON.stringify(memos));document.getElementById('memoEditModal').classList.remove('open');memoEditingId=null;memoRender();showToast('更新しました ✅');}
 function memoRender(){
+  memos=JSON.parse(localStorage.getItem('memos')||'[]');
   const el=document.getElementById('memoList');
-  if(!memos.length){el.innerHTML='<div style="text-align:center;padding:32px;color:var(--text-muted);font-size:.9rem;">メモがありません</div>';return;}
-  el.innerHTML=memos.map(m=>`<div class="memo-item"><div class="memo-item-header"><div class="memo-item-title">${escHtml(m.title)}</div><button class="memo-item-edit" onclick="memoEdit(${m.id})"><i class="fa fa-edit"></i></button><button class="memo-item-del" onclick="memoDelete(${m.id})"><i class="fa fa-times"></i></button></div><div class="memo-item-body">${m.bodyHtml||''}</div><div class="memo-item-date">${m.date}</div></div>`).join('');
+  if(!memos.length){el.innerHTML='<div class="empty-state"><div class="es-icon">📝</div><div class="es-msg">メモがありません</div></div>';return;}
+  el.innerHTML=memos.map(m=>`<div class="memo-card"><div class="memo-card-header"><span class="memo-card-date">${m.date}</span><div class="memo-card-actions"><button class="memo-action-btn" onclick="memoEditOpen(${m.id})">✏️</button><button class="memo-action-btn" style="color:var(--c-red);" onclick="memoDelete(${m.id})">🗑</button></div></div><div class="memo-card-body">${m.html}</div></div>`).join('');
 }
-memoRender();
+function memoEditOpen(id){const m=memos.find(x=>x.id===id);if(!m)return;memoEditId=id;document.getElementById('memoEditEditor').innerHTML=m.html;openModal('memoEditModal');}
+function memoEditSave(){const html=document.getElementById('memoEditEditor').innerHTML.trim();if(!html)return;const idx=memos.findIndex(x=>x.id===memoEditId);if(idx<0)return;memos[idx].html=html;memos[idx].date=new Date().toLocaleString('ja-JP')+'（編集）';localStorage.setItem('memos',JSON.stringify(memos));closeModal('memoEditModal');memoRender();showToast('メモを更新しました✏️');}
+function memoDelete(id){memos=memos.filter(x=>x.id!==id);localStorage.setItem('memos',JSON.stringify(memos));memoRender();updateHome();showToast('削除しました');}
 
 /* ============================================================
    CALENDAR
-============================================================ */
+   ============================================================ */
 let calYear=new Date().getFullYear(),calMonth=new Date().getMonth();
-let calMemos=JSON.parse(localStorage.getItem('calMemos')||'{}'),calSelectedKey='';
-function calChangeMonth(d){calMonth+=d;if(calMonth>11){calMonth=0;calYear++;}else if(calMonth<0){calMonth=11;calYear--;}calRender();}
+let calNotes=JSON.parse(localStorage.getItem('calNotes')||'{}'),calSelectedDate='';
 function calRender(){
-  const today=new Date(),mn=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
-  document.getElementById('calMonth').textContent=`${calYear}年 ${mn[calMonth]}`;
-  const first=new Date(calYear,calMonth,1).getDay(),last=new Date(calYear,calMonth+1,0).getDate();
-  let html=['日','月','火','水','木','金','土'].map(d=>`<div class="cal-dow">${d}</div>`).join('');
-  for(let i=0;i<first;i++)html+=`<div class="cal-cell empty"></div>`;
-  for(let d=1;d<=last;d++){
-    const key=`${calYear}-${calMonth+1}-${d}`;
-    const isToday=d===today.getDate()&&calMonth===today.getMonth()&&calYear===today.getFullYear();
-    const dw=new Date(calYear,calMonth,d).getDay();
-    const cls=['cal-cell',isToday?'today':'',dw===0?'sun':dw===6?'sat':''].filter(Boolean).join(' ');
-    html+=`<div class="${cls}" onclick="calOpenModal('${key}')">${d}${calMemos[key]?'<div class="dot"></div>':''}</div>`;
-  }
+  const now=new Date();document.getElementById('calMonth').textContent=`${calYear}年${calMonth+1}月`;
+  const first=new Date(calYear,calMonth,1).getDay(),last=new Date(calYear,calMonth+1,0).getDate(),prevLast=new Date(calYear,calMonth,0).getDate();
+  let html='';
+  for(let i=0;i<first;i++)html+=`<div class="cal-day other-month">${prevLast-first+1+i}</div>`;
+  for(let d=1;d<=last;d++){const key=`${calYear}-${calMonth+1}-${d}`;const isToday=calYear===now.getFullYear()&&calMonth===now.getMonth()&&d===now.getDate();html+=`<div class="cal-day ${isToday?'today':''} ${calNotes[key]?'has-note':''}" onclick="calOpenDay(${d})">${d}</div>`;}
+  const rem=(7-(first+last)%7)%7;for(let i=1;i<=rem;i++)html+=`<div class="cal-day other-month">${i}</div>`;
   document.getElementById('calGrid').innerHTML=html;
 }
-function calOpenModal(key){calSelectedKey=key;const p=key.split('-');document.getElementById('calModalTitle').textContent=`${p[0]}年${p[1]}月${p[2]}日`;document.getElementById('calModalText').value=calMemos[key]||'';document.getElementById('calModal').classList.add('open');}
-function calSaveMemo(){const v=document.getElementById('calModalText').value.trim();if(v)calMemos[calSelectedKey]=v;else delete calMemos[calSelectedKey];localStorage.setItem('calMemos',JSON.stringify(calMemos));document.getElementById('calModal').classList.remove('open');calRender();showToast('保存しました ✅');}
-calRender();
+function calMove(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}else if(calMonth>11){calMonth=0;calYear++;}calRender();}
+function calOpenDay(d){calSelectedDate=`${calYear}-${calMonth+1}-${d}`;document.getElementById('calModalTitle').textContent=`📅 ${calYear}年${calMonth+1}月${d}日`;document.getElementById('calModalInput').value=calNotes[calSelectedDate]||'';openModal('calModal');}
+function calSaveNote(){const v=document.getElementById('calModalInput').value.trim();if(v)calNotes[calSelectedDate]=v;else delete calNotes[calSelectedDate];localStorage.setItem('calNotes',JSON.stringify(calNotes));closeModal('calModal');calRender();showToast('予定を保存しました📅');}
 
 /* ============================================================
-   WEATHER - 気象庁API（APIキー不要・全国対応）
-   都道府県 → 一次細分区域 の2段階選択
-============================================================ */
-let weatherInitDone=false;
-let jmaAreas=null; // area.json のキャッシュ
-let weatherSavedPref=localStorage.getItem('weatherPref')||'090000'; // デフォルト: 栃木県
-let weatherSavedArea=localStorage.getItem('weatherArea')||'090010'; // デフォルト: 南部
-
-// 気象庁 天気コード → 絵文字
-function jmaIcon(code){
-  if(!code)return'🌤';
-  const c=parseInt(code);
-  if(c===100||c===101)return'☀️';
-  if(c>=102&&c<=115)return'🌤';
-  if(c>=116&&c<=130)return'⛅';
-  if(c>=131&&c<=140)return'🌫';
-  if(c>=160&&c<=162)return'❄️';
-  if(c===200||c===201)return'☁️';
-  if(c>=202&&c<=215)return'🌧';
-  if(c>=216&&c<=230)return'🌨';
-  if(c>=300&&c<=313)return'🌧';
-  if(c>=314&&c<=320)return'🌨';
-  if(c>=400&&c<=421)return'❄️';
-  if(c>=500&&c<=515)return'⛈';
-  return'🌤';
+   WEATHER
+   ============================================================ */
+let jmaAreaData=null;
+function jmaIcon(c){if(!c)return'🌤';const n=parseInt(c);if(n===100)return'☀️';if(n<=101)return'🌤';if(n<=105)return'🌦';if(n<=115)return'⛅';if(n<=130)return'🌫';if(n<=162)return'❄️';if(n===200)return'☁️';if(n<=215)return'🌧';if(n<=230)return'🌨';if(n<=313)return'🌧';if(n<=320)return'🌨';if(n<=421)return'❄️';if(n<=515)return'⛈';return'🌤';}
+function jmaText(c){if(!c)return'不明';const map={100:'晴れ',101:'晴れ時々曇り',102:'晴れ一時雨',103:'晴れ時々雨',104:'晴れ一時雪',105:'晴れ時々雪',110:'晴れのち曇り',112:'晴れのち雨',114:'晴れのち雪',200:'曇り',201:'曇り時々晴れ',202:'曇り一時雨',203:'曇り時々雨',204:'曇り一時雪',205:'曇り時々雪',210:'曇りのち晴れ',212:'曇りのち雨',214:'曇りのち雪',300:'雨',301:'雨時々晴れ',302:'雨一時雪',303:'雨時々雪',313:'雨のち雪',400:'雪',401:'雪時々晴れ',402:'雪一時雨',413:'雪のち雨',500:'雷雨'};return map[parseInt(c)]||'不明';}
+async function weatherInitAreas(){
+  try{const res=await fetch('https://www.jma.go.jp/bosai/common/const/area.json');jmaAreaData=await res.json();buildPrefSelect();}
+  catch(e){document.getElementById('weatherStatus').textContent='⚠️ 地域データ取得失敗';document.getElementById('weatherStatus').className='weather-api-status dummy';}
 }
-
-// 気象庁 天気コード → 日本語
-function jmaText(code){
-  if(!code)return'不明';
-  const c=parseInt(code);
-  if(c===100)return'晴れ';
-  if(c===101)return'晴れ時々曇り';
-  if(c===102)return'晴れ一時雨';
-  if(c===103)return'晴れ時々雨';
-  if(c===104||c===105)return'晴れ一時雪';
-  if(c>=106&&c<=111)return'晴れ時々雪';
-  if(c>=112&&c<=115)return'晴れ後雨';
-  if(c>=116&&c<=119)return'晴れ後曇り';
-  if(c>=120&&c<=130)return'晴れ';
-  if(c===200)return'曇り';
-  if(c===201)return'曇り時々晴れ';
-  if(c===202)return'曇り一時雨';
-  if(c===203)return'曇り時々雨';
-  if(c===204||c===205)return'曇り一時雪';
-  if(c>=206&&c<=209)return'曇り時々雪';
-  if(c>=210&&c<=215)return'曇り後雨';
-  if(c>=216&&c<=219)return'曇り後雪';
-  if(c>=220&&c<=223)return'曇り後晴れ';
-  if(c>=300&&c<=306)return'雨';
-  if(c>=307&&c<=313)return'雨時々雪';
-  if(c>=314&&c<=316)return'雨後雪';
-  if(c>=400&&c<=414)return'雪';
-  if(c>=500&&c<=515)return'雷雨';
-  return'--';
+function buildPrefSelect(){
+  if(!jmaAreaData)return;const sel=document.getElementById('weatherPref');sel.innerHTML='<option value="">都道府県を選択</option>';
+  const added=new Set();
+  Object.values(jmaAreaData.centers).forEach(c=>{(c.children||[]).forEach(code=>{if(!added.has(code)&&jmaAreaData.offices[code]){added.add(code);const o=document.createElement('option');o.value=code;o.textContent=jmaAreaData.offices[code].name;sel.appendChild(o);}});});
+  const saved=localStorage.getItem('weatherPref');if(saved){sel.value=saved;weatherLoadAreas();}
 }
-
-// 初期化: area.json を取得して都道府県プルダウンを生成
-async function weatherInit(){
-  const status=document.getElementById('weatherStatus');
-  try{
-    const res=await fetch('https://www.jma.go.jp/bosai/common/const/area.json');
-    if(!res.ok)throw new Error();
-    jmaAreas=await res.json();
-    // 都道府県プルダウン生成
-    const prefSel=document.getElementById('weatherPref');
-    const codes=Object.keys(jmaAreas.offices).sort((a,b)=>a-b);
-    prefSel.innerHTML=codes
-      .filter(c=>c!=='014030'&&c!=='460040') // 帯広・名瀬除外
-      .map(c=>{
-        let name=jmaAreas.offices[c].name;
-        if(c==='014100')name='釧路・根室・十勝地方';
-        if(c==='460100')name='鹿児島県';
-        return`<option value="${c}"${c===weatherSavedPref?' selected':''}>${name}</option>`;
-      }).join('');
-    // 細分区域プルダウン生成
-    weatherLoadAreas(weatherSavedArea);
-    weatherInitDone=true;
-  }catch(e){
-    status.textContent='⚠️ 地域情報の取得に失敗しました。再読み込みしてください。';
-    status.className='weather-api-status err';
-  }
+function weatherLoadAreas(){
+  const code=document.getElementById('weatherPref').value;if(!code||!jmaAreaData)return;localStorage.setItem('weatherPref',code);
+  const sel=document.getElementById('weatherAreaSel');sel.innerHTML='<option value="">地域を選択</option>';
+  const office=jmaAreaData.offices[code];if(!office)return;
+  (office.children||[]).forEach(c=>{if(jmaAreaData.class10s&&jmaAreaData.class10s[c]){const o=document.createElement('option');o.value=c;o.textContent=jmaAreaData.class10s[c].name;sel.appendChild(o);}});
+  const savedArea=localStorage.getItem('weatherArea');if(savedArea){sel.value=savedArea;if(sel.value)weatherUpdate();}else if((office.children||[]).length===1){sel.value=office.children[0];weatherUpdate();}
 }
-
-// 都道府県変更時: 一次細分区域を更新
-function weatherOnPrefChange(){
-  const prefCode=document.getElementById('weatherPref').value;
-  localStorage.setItem('weatherPref',prefCode);
-  weatherLoadAreas(null);
-}
-
-// 一次細分区域プルダウンを生成して天気取得
-function weatherLoadAreas(selectAreaCode){
-  if(!jmaAreas)return;
-  const prefCode=document.getElementById('weatherPref').value;
-  const children=jmaAreas.offices[prefCode]&&jmaAreas.offices[prefCode].children||[];
-  const areaSel=document.getElementById('weatherArea');
-  areaSel.innerHTML=children.map(c=>{
-    const name=jmaAreas.class10s[c]?jmaAreas.class10s[c].name:c;
-    return`<option value="${c}"${c===(selectAreaCode||children[0])?' selected':''}>${name}</option>`;
-  }).join('');
-  weatherUpdate();
-}
-
-// 天気データ取得・表示
 async function weatherUpdate(){
-  const prefCode=document.getElementById('weatherPref').value;
-  const areaCode=document.getElementById('weatherArea').value;
-  if(!prefCode||!areaCode)return;
-  localStorage.setItem('weatherPref',prefCode);
-  localStorage.setItem('weatherArea',areaCode);
-  const status=document.getElementById('weatherStatus');
-  status.textContent='📡 取得中...';
-  status.className='weather-api-status loading';
+  const pref=document.getElementById('weatherPref').value,area=document.getElementById('weatherAreaSel').value;if(!pref)return;
+  localStorage.setItem('weatherArea',area);
+  const st=document.getElementById('weatherStatus');st.textContent='📡 取得中...';st.className='weather-api-status dummy';
   try{
-    const url=`https://www.jma.go.jp/bosai/forecast/data/forecast/${prefCode}.json`;
-    const res=await fetch(url);
-    if(!res.ok)throw new Error(`HTTP ${res.status}`);
-    const data=await res.json();
-
-    // ===== 今日の天気 (data[0]) =====
-    const ts0=data[0].timeSeries;
-
-    // 天気コード・テキスト・風 (timeSeries[0])
-    const areas0=ts0[0].areas;
-    // areaCode に一致するエリアを探す（なければ最初）
-    const area0=areas0.find(a=>a.area.code===areaCode)||areas0[0];
-    const todayCode=area0.weatherCodes&&area0.weatherCodes[0]||'100';
-    const todayText=area0.weathers&&area0.weathers[0]||jmaText(todayCode);
-    const todayWind=area0.winds&&area0.winds[0]||'--';
-
-    document.getElementById('weatherIcon').textContent=jmaIcon(todayCode);
-    document.getElementById('weatherDesc').textContent=todayText.replace(/　/g,' ');
-    document.getElementById('weatherAreaDisp').textContent=area0.area.name;
-
-    // 降水確率 (timeSeries[1])
-    let rainText='--';
-    try{
-      const areas1=ts0[1].areas;
-      const area1=areas1.find(a=>a.area.code===areaCode)||areas1[0];
-      const pops=(area1.pops||[]).filter(p=>p!=='');
-      rainText=pops.length>0?pops[pops.length-1]+'%':'--';
-    }catch(e){}
-    document.getElementById('weatherRain').textContent=rainText;
-
-    // 風
-    const windShort=todayWind.length>8?todayWind.slice(0,8)+'…':todayWind;
-    document.getElementById('weatherWind').textContent=windShort;
-
-    // 気温 (timeSeries[2])
-    let hiTemp='--',loTemp='--';
-    try{
-      const areas2=ts0[2].areas;
-      // 気温は宇都宮など観測点名なのでareaCodeと一致しない場合あり→最初を使う
-      const area2=areas2[0];
-      const temps=(area2.temps||[]).filter(t=>t!=='');
-      if(temps.length>=2){loTemp=temps[0]+'°';hiTemp=temps[1]+'°';}
-      else if(temps.length===1){hiTemp=temps[0]+'°';}
-    }catch(e){}
-    document.getElementById('weatherTemp').textContent=hiTemp!=='--'?hiTemp+'C':'--°C';
-    document.getElementById('weatherHi').textContent=hiTemp;
-    document.getElementById('weatherLo').textContent=loTemp;
-
-    // ===== 週間予報 (data[1]) =====
-    weatherRenderWeekly(data[1]);
-
-    // ステータス更新
-    const prefName=jmaAreas&&jmaAreas.offices[prefCode]?jmaAreas.offices[prefCode].name:prefCode;
-    status.textContent=`✅ 気象庁データ（${prefName} / ${area0.area.name}）`;
-    status.className='weather-api-status ok';
-
-  }catch(e){
-    status.textContent=`⚠️ 取得失敗: ${e.message}`;
-    status.className='weather-api-status err';
-    showToast('天気データの取得に失敗しました');
-  }
+    const data=await(await fetch(`https://www.jma.go.jp/bosai/forecast/data/forecast/${pref}.json`)).json();
+    const today=data[0],week=data[1],todayAreas=today.timeSeries[0].areas;
+    let aIdx=0;if(area){const i=todayAreas.findIndex(a=>a.area.code===area);if(i>=0)aIdx=i;}
+    const ta=todayAreas[aIdx];document.getElementById('weatherAreaName').textContent=ta.area.name;
+    const code=ta.weatherCodes[0];document.getElementById('weatherIcon').textContent=jmaIcon(code);document.getElementById('weatherDesc').textContent=jmaText(code);document.getElementById('homeWeatherIcon').textContent=jmaIcon(code);
+    let rain='--';try{const ra=today.timeSeries[1].areas.find(a=>a.area.code===ta.area.code)||today.timeSeries[1].areas[0];const pops=ra.pops.filter(p=>p!=='');if(pops.length)rain=pops[pops.length-1]+'%';}catch(e2){}document.getElementById('weatherRain').textContent=rain;
+    let hi='--',lo='--';try{const t2=today.timeSeries[2].areas[0],ts=t2.temps.filter(t=>t!=='');if(ts.length>=2){lo=ts[0]+'°';hi=ts[1]+'°';}else if(ts.length===1)hi=ts[0]+'°';}catch(e2){}
+    document.getElementById('weatherTemp').textContent=hi!=='--'?hi+'C':'--°C';document.getElementById('weatherHi').textContent=hi;document.getElementById('weatherLo').textContent=lo;document.getElementById('homeWeatherTemp').textContent=hi!=='--'?hi+'C':'--°C';
+    let wind='--';try{wind=ta.winds?ta.winds[0]:'--';}catch(e2){}document.getElementById('weatherWind').textContent=wind&&wind.length>6?wind.slice(0,6)+'…':wind;
+    weatherRenderWeekly(week,area);st.textContent=`✅ 気象庁データ（${ta.area.name}）`;st.className='weather-api-status ok';
+  }catch(e){st.textContent='⚠️ 取得失敗。地域を選択し直してください。';st.className='weather-api-status dummy';showToast('天気データの取得に失敗しました');}
+}
+function weatherRenderWeekly(w,areaCode){
+  const el=document.getElementById('weeklyGrid');if(!w){el.innerHTML='';return;}
+  try{
+    const ts=w.timeSeries[0],areas=ts.areas,area=areaCode?areas.find(a=>a.area.code===areaCode)||areas[0]:areas[0];
+    const codes=area.weatherCodes||[];let maxTs=[],minTs=[];
+    try{const ta=w.timeSeries[1].areas[0];maxTs=ta.tempsMax||[];minTs=ta.tempsMin||[];}catch(e){}
+    const dow=['日','月','火','水','木','金','土'];
+    el.innerHTML=ts.timeDefines.slice(0,7).map((t,i)=>{const d=new Date(t);return`<div class="week-item"><div class="icon">${jmaIcon(codes[i])}</div><div class="temp">${maxTs[i]||'--'}/${minTs[i]||'--'}°</div><div class="lbl">${d.getMonth()+1}/${d.getDate()}(${dow[d.getDay()]})</div></div>`;}).join('');
+  }catch(e){el.innerHTML='<div style="padding:10px;color:var(--text-muted);">週間予報なし</div>';}
 }
 
-// 週間予報レンダリング
-function weatherRenderWeekly(weekData){
-  const el=document.getElementById('weeklyGrid');
-  if(!weekData){el.innerHTML='<div style="text-align:center;padding:16px;color:var(--text-muted);">週間予報データなし</div>';return;}
-  try{
-    const ts=weekData.timeSeries;
-    const times=ts[0].timeDefines;
-    const wAreas=ts[0].areas[0]; // 週間は県全体
-    const codes=wAreas.weatherCodes||[];
-    const pops=wAreas.pops||[];
+/* ============================================================
+   UTILITY
+   ============================================================ */
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-    let maxTemps=[],minTemps=[];
-    try{const ta=ts[1].areas[0];maxTemps=ta.tempsMax||[];minTemps=ta.tempsMin||[];}catch(e){}
-
-    const DOW=['日','月','火','水','木','金','土'];
-    const today=new Date();
-    el.innerHTML=times.slice(0,7).map((t,i)=>{
-      const d=new Date(t);
-      const isToday=d.toDateString()===today.toDateString();
-      const isTomorrow=d.toDateString()===new Date(today.getTime()+86400000).toDateString();
-      const label=isToday?'今日':isTomorrow?'明日':`${d.getMonth()+1}/${d.getDate()}(${DOW[d.getDay()]})`;
-      const icon=jmaIcon(codes[i]);
-      const desc=jmaText(codes[i]);
-      const pop=pops[i]&&pops[i]!==''?pops[i]+'%':'--';
-      const hi=maxTemps[i]&&maxTemps[i]!==''?maxTemps[i]+'°':'--';
-      const lo=minTemps[i]&&minTemps[i]!==''?minTemps[i]+'°':'--';
-      return`<div class="weekly-item">
-        <div class="w-day">${label}</div>
-        <div class="w-icon">${icon}</div>
-        <div class="w-desc">${desc}</div>
-        <div class="w-pop"><i class="fa fa-umbrella" style="font-size:.65rem;margin-right:2px;"></i>${pop}</div>
-        <div class="w-temps"><span class="hi">${hi}</span><span class="lo">${lo}</span></div>
-      </div>`;
-    }).join('');
-  }catch(e){el.innerHTML='<div style="text-align:center;padding:16px;color:var(--text-muted);">週間予報データなし</div>';}
-}
-
-// 天気ページを開いたときに自動初期化
-weatherInit();
+/* ============================================================
+   INIT
+   ============================================================ */
+applyTheme();
+buildPresetGrid();
+memoRender();
+calRender();
+updateHome();
+weatherInitAreas();
 </script>
 </body>
 </html>
